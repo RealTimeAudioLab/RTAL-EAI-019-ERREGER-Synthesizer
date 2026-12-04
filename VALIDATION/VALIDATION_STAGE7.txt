@@ -1,0 +1,11 @@
+Actual host checks (GCC/G++ -O2):
+34 pages, 227 controls, 184 unique MIDI targets; INIT parameter ranges pass.
+30 default CCs x 128 input values; duplicate/reserved/shape endpoint/ERM1 migration/ERM2 clear tests PASS.
+MIDI targets and parser/CRC tests PASS.
+Clock jitter, wrap, stop/timeout and preset CRC roundtrip PASS.
+All DSP C units built. Dual-thread INIT hash STAGE6 FIX1 and STAGE7 cb6e95bd, six voices, 600 blocks each.
+ARP HOLD regression PASS, 6 modes, pedal, EXT start/stop, patch reset, CC120/123.
+ARP SWING INT straight 31/31, swung 42/21 blocks; EXT straight 31/32, swung 41/21 blocks; triplet/pattern bypass PASS. Initial test error (array bound) fixed, retest passed.
+256 factory patches and 9 custom waves rendered, INT/EXT tempo and arp stop/resume PASS.
+Static coordinate bounds: rename keyboard and footer, group tabs, page buttons, browser rows all fit 480x272. No graphical simulation.
+No target compile or hardware test. No new sanitizer test. Reverb calibration not changed.
