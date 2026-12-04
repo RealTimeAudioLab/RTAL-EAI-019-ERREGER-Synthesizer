@@ -1,0 +1,129 @@
+﻿File;CC32;MIDI PC;GUI slot;Name;Category;Origin
+U/P000.rtd;2;0;1;Warm Saw;Analog;RTAL recipe / upstream INIT
+U/P001.rtd;2;1;2;Twin Pulse;Analog;RTAL recipe / upstream INIT
+U/P002.rtd;2;2;3;Soft Brass;Analog;RTAL recipe / upstream INIT
+U/P003.rtd;2;3;4;Velvet Tri;Analog;RTAL recipe / upstream INIT
+U/P004.rtd;2;4;5;Reso Sweep;Analog;RTAL recipe / upstream INIT
+U/P005.rtd;2;5;6;PWM String;Analog;RTAL recipe / upstream INIT
+U/P006.rtd;2;6;7;Brite Poly;Analog;RTAL recipe / upstream INIT
+U/P007.rtd;2;7;8;Dark Poly;Analog;RTAL recipe / upstream INIT
+U/P008.rtd;2;8;9;Octave Saw;Analog;RTAL recipe / upstream INIT
+U/P009.rtd;2;9;10;Sync Brass;Analog;RTAL recipe / upstream INIT
+U/P010.rtd;2;10;11;Sub Pulse;Bass;RTAL recipe / upstream INIT
+U/P011.rtd;2;11;12;Deep Sine;Bass;RTAL recipe / upstream INIT
+U/P012.rtd;2;12;13;Acid Bite;Bass;RTAL recipe / upstream INIT
+U/P013.rtd;2;13;14;Rubber;Bass;RTAL recipe / upstream INIT
+U/P014.rtd;2;14;15;FM Sub;Bass;RTAL recipe / upstream INIT
+U/P015.rtd;2;15;16;Wide Bass;Bass;RTAL recipe / upstream INIT
+U/P016.rtd;2;16;17;Pluck Bass;Bass;RTAL recipe / upstream INIT
+U/P017.rtd;2;17;18;Hollow Sub;Bass;RTAL recipe / upstream INIT
+U/P018.rtd;2;18;19;Grind Bass;Bass;RTAL recipe / upstream INIT
+U/P019.rtd;2;19;20;Octo Bass;Bass;RTAL recipe / upstream INIT
+U/P020.rtd;2;20;21;FM Tines;FM Keys;RTAL recipe / upstream INIT
+U/P021.rtd;2;21;22;Glass EP;FM Keys;RTAL recipe / upstream INIT
+U/P022.rtd;2;22;23;FM Reed;FM Keys;RTAL recipe / upstream INIT
+U/P023.rtd;2;23;24;Vibe Keys;FM Keys;RTAL recipe / upstream INIT
+U/P024.rtd;2;24;25;Toy Keys;FM Keys;RTAL recipe / upstream INIT
+U/P025.rtd;2;25;26;FM Organ;FM Keys;RTAL recipe / upstream INIT
+U/P026.rtd;2;26;27;Metal EP;FM Keys;RTAL recipe / upstream INIT
+U/P027.rtd;2;27;28;Mallet FM;FM Keys;RTAL recipe / upstream INIT
+U/P028.rtd;2;28;29;Soft FM;FM Keys;RTAL recipe / upstream INIT
+U/P029.rtd;2;29;30;FM Clav;FM Keys;RTAL recipe / upstream INIT
+U/P030.rtd;2;30;31;Mono Saw;Lead;RTAL recipe / upstream INIT
+U/P031.rtd;2;31;32;Laser Sync;Lead;RTAL recipe / upstream INIT
+U/P032.rtd;2;32;33;Pulse Lead;Lead;RTAL recipe / upstream INIT
+U/P033.rtd;2;33;34;Tri Solo;Lead;RTAL recipe / upstream INIT
+U/P034.rtd;2;34;35;Oct Lead;Lead;RTAL recipe / upstream INIT
+U/P035.rtd;2;35;36;Fat Solo;Lead;RTAL recipe / upstream INIT
+U/P036.rtd;2;36;37;FM Solo;Lead;RTAL recipe / upstream INIT
+U/P037.rtd;2;37;38;Nasal Lead;Lead;RTAL recipe / upstream INIT
+U/P038.rtd;2;38;39;Echo Lead;Lead;RTAL recipe / upstream INIT
+U/P039.rtd;2;39;40;Ring Solo;Lead;RTAL recipe / upstream INIT
+U/P040.rtd;2;40;41;Table 11;Wavetable;RTAL recipe / upstream INIT
+U/P041.rtd;2;41;42;Table 18;Wavetable;RTAL recipe / upstream INIT
+U/P042.rtd;2;42;43;Table 24;Wavetable;RTAL recipe / upstream INIT
+U/P043.rtd;2;43;44;Table 31;Wavetable;RTAL recipe / upstream INIT
+U/P044.rtd;2;44;45;Table 38;Wavetable;RTAL recipe / upstream INIT
+U/P045.rtd;2;45;46;Table 45;Wavetable;RTAL recipe / upstream INIT
+U/P046.rtd;2;46;47;Table 52;Wavetable;RTAL recipe / upstream INIT
+U/P047.rtd;2;47;48;Table 59;Wavetable;RTAL recipe / upstream INIT
+U/P048.rtd;2;48;49;Morph Path;Wavetable;RTAL recipe / upstream INIT
+U/P049.rtd;2;49;50;Wave Split;Wavetable;RTAL recipe / upstream INIT
+U/P050.rtd;2;50;51;Slow Glass;Pads;RTAL recipe / upstream INIT
+U/P051.rtd;2;51;52;Cloud Saw;Pads;RTAL recipe / upstream INIT
+U/P052.rtd;2;52;53;Soft Choir;Pads;RTAL recipe / upstream INIT
+U/P053.rtd;2;53;54;Air String;Pads;RTAL recipe / upstream INIT
+U/P054.rtd;2;54;55;Dark Mist;Pads;RTAL recipe / upstream INIT
+U/P055.rtd;2;55;56;Harm Pad;Pads;RTAL recipe / upstream INIT
+U/P056.rtd;2;56;57;Wide Sky;Pads;RTAL recipe / upstream INIT
+U/P057.rtd;2;57;58;Phase Air;Pads;RTAL recipe / upstream INIT
+U/P058.rtd;2;58;59;Night Pad;Pads;RTAL recipe / upstream INIT
+U/P059.rtd;2;59;60;Bloom Pad;Pads;RTAL recipe / upstream INIT
+U/P060.rtd;2;60;61;Wire Pluck;Plucks;RTAL recipe / upstream INIT
+U/P061.rtd;2;61;62;Soft Harp;Plucks;RTAL recipe / upstream INIT
+U/P062.rtd;2;62;63;Saw Pluck;Plucks;RTAL recipe / upstream INIT
+U/P063.rtd;2;63;64;Muted Pick;Plucks;RTAL recipe / upstream INIT
+U/P064.rtd;2;64;65;Digi Pick;Plucks;RTAL recipe / upstream INIT
+U/P065.rtd;2;65;66;Ring Pluck;Plucks;RTAL recipe / upstream INIT
+U/P066.rtd;2;66;67;Echo Pick;Plucks;RTAL recipe / upstream INIT
+U/P067.rtd;2;67;68;Brite Pick;Plucks;RTAL recipe / upstream INIT
+U/P068.rtd;2;68;69;Wood Pick;Plucks;RTAL recipe / upstream INIT
+U/P069.rtd;2;69;70;Short Pizz;Plucks;RTAL recipe / upstream INIT
+U/P070.rtd;2;70;71;Drawbar;Organ & Brass;RTAL recipe / upstream INIT
+U/P071.rtd;2;71;72;Reed Organ;Organ & Brass;RTAL recipe / upstream INIT
+U/P072.rtd;2;72;73;Pipe Air;Organ & Brass;RTAL recipe / upstream INIT
+U/P073.rtd;2;73;74;Combo Keys;Organ & Brass;RTAL recipe / upstream INIT
+U/P074.rtd;2;74;75;Rotary Key;Organ & Brass;RTAL recipe / upstream INIT
+U/P075.rtd;2;75;76;Brass Hit;Organ & Brass;RTAL recipe / upstream INIT
+U/P076.rtd;2;76;77;Horn Duo;Organ & Brass;RTAL recipe / upstream INIT
+U/P077.rtd;2;77;78;Soft Reed;Organ & Brass;RTAL recipe / upstream INIT
+U/P078.rtd;2;78;79;Wide Brass;Organ & Brass;RTAL recipe / upstream INIT
+U/P079.rtd;2;79;80;Synth Tuba;Organ & Brass;RTAL recipe / upstream INIT
+U/P080.rtd;2;80;81;Up Pulse;Arpeggio;RTAL recipe / upstream INIT
+U/P081.rtd;2;81;82;Down Saw;Arpeggio;RTAL recipe / upstream INIT
+U/P082.rtd;2;82;83;Swing Key;Arpeggio;RTAL recipe / upstream INIT
+U/P083.rtd;2;83;84;Tri Arp;Arpeggio;RTAL recipe / upstream INIT
+U/P084.rtd;2;84;85;Random Arc;Arpeggio;RTAL recipe / upstream INIT
+U/P085.rtd;2;85;86;Chord Step;Arpeggio;RTAL recipe / upstream INIT
+U/P086.rtd;2;86;87;Played Seq;Arpeggio;RTAL recipe / upstream INIT
+U/P087.rtd;2;87;88;Pattern 17;Arpeggio;RTAL recipe / upstream INIT
+U/P088.rtd;2;88;89;Octo Steps;Arpeggio;RTAL recipe / upstream INIT
+U/P089.rtd;2;89;90;Slow Steps;Arpeggio;RTAL recipe / upstream INIT
+U/P090.rtd;2;90;91;FM Bell;Bells & Percussion;RTAL recipe / upstream INIT
+U/P091.rtd;2;91;92;Tiny Chime;Bells & Percussion;RTAL recipe / upstream INIT
+U/P092.rtd;2;92;93;Wood Block;Bells & Percussion;RTAL recipe / upstream INIT
+U/P093.rtd;2;93;94;Tin Strike;Bells & Percussion;RTAL recipe / upstream INIT
+U/P094.rtd;2;94;95;Soft Gong;Bells & Percussion;RTAL recipe / upstream INIT
+U/P095.rtd;2;95;96;Noise Tap;Bells & Percussion;RTAL recipe / upstream INIT
+U/P096.rtd;2;96;97;Digi Tom;Bells & Percussion;RTAL recipe / upstream INIT
+U/P097.rtd;2;97;98;Pling;Bells & Percussion;RTAL recipe / upstream INIT
+U/P098.rtd;2;98;99;Bell Choir;Bells & Percussion;RTAL recipe / upstream INIT
+U/P099.rtd;2;99;100;Spark Hit;Bells & Percussion;RTAL recipe / upstream INIT
+U/P100.rtd;2;100;101;Vortex;Texture & FX;RTAL recipe / upstream INIT
+U/P101.rtd;2;101;102;Static Air;Texture & FX;RTAL recipe / upstream INIT
+U/P102.rtd;2;102;103;Ring Storm;Texture & FX;RTAL recipe / upstream INIT
+U/P103.rtd;2;103;104;AlienSweep;Texture & FX;RTAL recipe / upstream INIT
+U/P104.rtd;2;104;105;Bit Clouds;Texture & FX;RTAL recipe / upstream INIT
+U/P105.rtd;2;105;106;Noise Halo;Texture & FX;RTAL recipe / upstream INIT
+U/P106.rtd;2;106;107;Orbit FX;Texture & FX;RTAL recipe / upstream INIT
+U/P107.rtd;2;107;108;Ice Metal;Texture & FX;RTAL recipe / upstream INIT
+U/P108.rtd;2;108;109;Filter Lab;Texture & FX;RTAL recipe / upstream INIT
+U/P109.rtd;2;109;110;Slow Pulse;Texture & FX;RTAL recipe / upstream INIT
+U/P110.rtd;2;110;111;Dawn Halo;Shimmer textures;RTAL recipe / upstream INIT
+U/P111.rtd;2;111;112;Fifth Rain;Shimmer textures;RTAL recipe / upstream INIT
+U/P112.rtd;2;112;113;Low Aurora;Shimmer textures;RTAL recipe / upstream INIT
+U/P113.rtd;2;113;114;Star Choir;Shimmer textures;RTAL recipe / upstream INIT
+U/P114.rtd;2;114;115;CrystalAir;Shimmer textures;RTAL recipe / upstream INIT
+U/P115.rtd;2;115;116;Soft Orbit;Shimmer textures;RTAL recipe / upstream INIT
+U/P116.rtd;2;116;117;Echo Prism;Shimmer textures;RTAL recipe / upstream INIT
+U/P117.rtd;2;117;118;Deep Space;Shimmer textures;RTAL recipe / upstream INIT
+U/P118.rtd;2;118;119;Halo Pad;Shimmer Demos;RTAL recipe / upstream INIT
+U/P119.rtd;2;119;120;Glass Keys;Shimmer Demos;RTAL recipe / upstream INIT
+U/P120.rtd;2;120;121;Fifth Sky;Shimmer Demos;RTAL recipe / upstream INIT
+U/P121.rtd;2;121;122;Deep Aura;Shimmer Demos;RTAL recipe / upstream INIT
+U/P122.rtd;2;122;123;Star Bells;Shimmer Demos;RTAL recipe / upstream INIT
+U/P123.rtd;2;123;124;Orbit Arp;Shimmer Demos;RTAL recipe / upstream INIT
+U/P124.rtd;2;124;125;Moon Choir;Shimmer Demos;RTAL recipe / upstream INIT
+U/P125.rtd;2;125;126;Ice Drone;Shimmer Demos;RTAL recipe / upstream INIT
+U/P126.rtd;2;126;127;Soft Lead;Shimmer Demos;RTAL recipe / upstream INIT
+U/P127.rtd;2;127;128;Nebula FM;Shimmer Demos;RTAL recipe / upstream INIT
