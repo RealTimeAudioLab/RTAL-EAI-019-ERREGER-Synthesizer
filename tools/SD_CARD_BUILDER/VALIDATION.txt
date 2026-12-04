@@ -1,0 +1,1 @@
+V1.0.0 FINAL — release labels only; algorithms unchanged from V0.1A. User confirmed V0.1A working (overall confirmation, no individual results). Historical host log: VALIDATION_V0_1A.txt. Fresh regression: see VALIDATION_FINAL.txt.

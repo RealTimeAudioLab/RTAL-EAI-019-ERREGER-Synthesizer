@@ -1,0 +1,40 @@
+FIX3 / V1.0.0 FINAL — Python 3.13.5 on Linux; test_builder.py with original locally supplied 1.19.8 installer, FIX3 USER ZIP and private complete SD reference.
+Factory A: 128/128 OK
+Factory B: 128/128 OK
+W02: Bleep OK
+W03: Kraid OK
+W04: Crook OK
+W05: Nate OK
+W06: Steak OK
+W07: Phat OK
+W08: Viper OK
+W09: Spooktooth OK
+W10: Hazard OK
+RTAL USER: 128/128 CRC32 OK
+Compatibility / Kompatibilität: 1 extension frame(s) not imported: A/P000
+PASS output 384 presets + 9 valid CRC32 waves
+PASS reference A: 128/128 byte-identical
+PASS reference B: 128/128 byte-identical
+PASS reference U: 128/128 byte-identical
+PASS reference WAVES: 9/9 byte-identical
+PASS output directory + local ZIP + credits + report
+SD verified / geprüft: 393 files; 393 written; 0 replaced
+PASS fresh SD installation
+SD: already identical / bereits identisch
+PASS identical SD installation is a no-op
+PASS reject: conflict without replace flag - 1 differing existing file(s). No writes; explicit replace permission required.
+Backup verified / Sicherung geprüft: <TEST_DIR>/pc/ERREGER_BACKUP_1754scw7
+SD verified / geprüft: 393 files; 1 written; 1 replaced
+PASS replacement with verified full backup; MIDI.bin and unrelated file preserved
+Backup verified / Sicherung geprüft: <TEST_DIR>/pc/ERREGER_BACKUP_ukncb48l
+PASS reject: injected write failure - SD write failed: injected write failure; rollback errors: []; backup: <TEST_DIR>/pc/ERREGER_BACKUP_ukncb48l. Check card befo
+PASS rollback after simulated write failure
+PASS reject: factory checksum corruption - Checksum error: A/0
+PASS reject: missing bank - Missing or duplicate ZIP entry / Fehlt oder doppelt: infekt-fm1_1.19.8/banks/factory_InfeKt_A_001-128.syx
+PASS reject: USER CRC corruption - Invalid ERR2/CRC32: RTAL_ERREGER/U/P000.rtd
+PASS reject: missing USER slot - Missing or duplicate ZIP entry / Fehlt oder doppelt: RTAL_ERREGER/U/P127.rtd
+PASS reject: incomplete USER with unrelated traversal entry - Missing or duplicate ZIP entry / Fehlt oder doppelt: RTAL_ERREGER/U/P127.rtd
+PASS reject: invalid WAV - Invalid RIFF/WAVE
+ALL INTEGRATION TESTS PASSED
+
+No new Windows/physical card test performed in this run.
