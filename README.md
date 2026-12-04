@@ -18,9 +18,10 @@ Erreger ports selected parts of **j0kerpack's InfeKt-FM1 V1.19.8** synthesis eng
 
 *Enclosure design preview; physical control assignments are not specified.*
 
-Sound demo from the previous GitHub teaser:
+Sound demo:
 
-https://github.com/user-attachments/assets/b95629f8-60cc-425b-96e1-e71230a4c7c6
+https://github.com/user-attachments/assets/a4ddd0f9-e558-465d-97c9-73c20bf08eb1
+
 
 ## Synthesis architecture and RTAL extensions
 
