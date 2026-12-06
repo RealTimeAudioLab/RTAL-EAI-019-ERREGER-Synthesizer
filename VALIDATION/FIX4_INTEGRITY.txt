@@ -1,0 +1,10 @@
+RealTimeAudioLab Erreger V1.0.1 FINAL / GITHUB RELEASE AUDIT FIX4
+2026-12-06
+Hardware acceptance: overall user confirmation, no individual logs.
+51/51 sketch files byte-identical to user-confirmed V1.0.1 RELEASE MODE.
+Fresh full host regression (private SD reference): 586 lines, exit 0, identical to prior release log.
+Four switch combinations + object symbol checks rerun, logs byte-identical.
+4 revised PDFs; 55/55/14/14 pages retained; 126 page bodies pixel-identical below header; all 138 pages checked for unchanged embedded image pixels.
+Local Markdown links checked: 265, broken 0 (relative inline links).
+SD Builder source and ZIP, USER 128 ZIP, all existing media and schematic PDFs byte-identical to FIX3. No new or original third-party sound assets supplied.
+MIDI chart PDF/XLSX and hardware PDFs remain original revisions. No new target timing measurement or compiled binary. No remote write; open asset/electrical review gates retained.

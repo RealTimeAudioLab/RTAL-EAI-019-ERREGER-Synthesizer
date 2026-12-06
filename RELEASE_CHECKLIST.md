@@ -1,17 +1,18 @@
-# Release checklist / Freigabecheckliste — Audit FIX3
+# Release checklist / Freigabecheckliste — Audit FIX4
 
 - [x] GPLv3 and upstream notices restored.
-- [x] All 50 sketch files unchanged; firmware stays V1.0.0 FINAL.
+- [x] All 51 sketch files identical to hardware-confirmed V1.0.1 RELEASE MODE; 0/0 default.
 - [x] USER 128 separated; original 256 presets and nine waves excluded; official download and format guide linked.
 - [x] Local Markdown links repaired; ARP+ photo renamed.
 - [x] Documentation index and validation infrastructure restored.
 - [x] Schematic V1.0.1 included as development reference; electrical review outstanding.
 - [ ] Owner confirms rights and documents license for RTAL recipes and media; see [asset rights](sd_card_content/ASSET_RIGHTS.md).
 - [ ] Remove previously published original third-party files and release attachments; assess Git history separately.
-- [ ] Actual Arduino target compile and hardware smoke test: display, touch, I2S, six held voices with UI edits, SD USER load/save/recall, DIN/USB MIDI, MIDI clock/HOLD and Shimmer. Check startup without factory assets.
+- [x] Overall hardware confirmation received 2026-12-06; individual target checks and measurements were not supplied.
+- [ ] Optional individual test documentation, including startup without factory assets.
 - [ ] Component-specific electrical review before publishing revised schematic.
 - [ ] Confirm external sound demo/links and actual GitHub rendering.
-- [ ] Create/update release after checks. If existing tag `v1.0.0` points to the old commit, preserve it and use a separate packaging tag such as `v1.0.0-repo-fix3`.
+- [ ] Create/update release after checks. Preserve previous tags and publish `v1.0.1`.
 
 ## Übernahme / Upload
 
@@ -24,3 +25,7 @@ Für den bloßen Verweis auf die offizielle, rechtmäßig angebotene Quelle ist 
 - [x] SD Card Builder V0.1A user confirmation (overall); integrate FINAL label-only update.
 - [ ] Build renamed Windows EXE and smoke-test before attaching a binary to GitHub.
 - [ ] Keep local builder outputs/backups out of Git; see [builder instructions](tools/SD_CARD_BUILDER/README.md).
+
+## FIX4 update from FIX3
+
+After extracting the update into the repository, remove `firmware/RTAL_ERREGER_V1_0_0_FINAL` and the four superseded V1.0.0 user-manual/DSP PDFs listed in [UPDATE_FROM_FIX3.md](UPDATE_FROM_FIX3.md). Preserve previous release tags. Do not remove the unchanged MIDI reference.

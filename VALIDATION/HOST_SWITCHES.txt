@@ -1,0 +1,6 @@
+SERIAL=0 PROFILING=0: sketch application Serial call sites=0, SY_PROF=0, static split=1, functional tokens retained; macro evaluation PASS
+SERIAL=0 PROFILING=1: sketch application Serial call sites=0, SY_PROF=1, static split=1, functional tokens retained; macro evaluation PASS
+SERIAL=1 PROFILING=0: sketch application Serial call sites=26, SY_PROF=0, static split=1, functional tokens retained; macro evaluation PASS
+SERIAL=1 PROFILING=1: sketch application Serial call sites=27, SY_PROF=1, static split=1, functional tokens retained; macro evaluation PASS
+DSP object symbols: PROFILING=0: all four profiling symbols absent PASS
+DSP object symbols: PROFILING=1: all four profiling symbols present PASS

@@ -1,0 +1,19 @@
+Host validation performed with GCC/G++ -O2 (all nine DSP C translation units):
+- fmdual: state=67792, INIT hash cb6e95bd (same as Stage 7), peakvoices=6, 600 blocks.
+- fmfilter: 128 filter/routing combinations, 15 saturation modes, 1989 blocks, peakvoices=6.
+- fmmod: 204 LFO shape selections, 60 clock selections, 28 source codes, 128 destination codes, 9 routes, 36 unison/key combinations, 5271 blocks, peakvoices=6.
+- fmmixer: independent OSC1/2 levels, both, mute, native CC33 and patch load behavior pass.
+- fmwavecache: 62 factory tables byte-equivalent in test, 446400-byte cache, 69 OSC3 modes, wave/FM sweep, peakvoices=6.
+- fmpitch: A4 zero-crossing estimate 441.000 Hz (approximate).
+- fmfxarp: 26 FX modes, 12 room selections, 6 chorus shapes, 6 delay shapes, 6 phaser stage selections, 12 distortion types, 20 delay clocks, 6 arp modes, 62 patterns, 20 clocks, 4 octave settings; 5211 blocks; peakvoices=6, endvoices=0.
+- erreger_arp_hold_test, erreger_swing_test, erreger_midi_levels_test all pass. Swing INT 31/31 vs 42/21 blocks, EXT 31/32 vs 41/21; triplet/pattern bypass passes.
+- fmparamcheck: 34 pages, 227 controls, INIT ranges pass.
+- erreger_default_cc_test: 30 mappings x 128 inputs, unique/reserved, endpoints, ERM1 migration and ERM2 clear retention pass.
+- erreger_midi_test: 184 targets, endpoints, CRC, reserved and duplicate map, MIDI parser pass.
+- erreger_clock_preset_test: jitter, wrap, stop/timeout, preset CRC roundtrip pass.
+- erreger_stage5_test: 256 factory patches, 9 custom waves, INT/EXT and stop/resume pass.
+- erreger_reverb_test: 56 wet-only impulse cases in FULL/HALF, 4 rooms, modes 2/3/4, pre-delay and clock, finite nonzero output. See REVERB_IMPULSE_AUDIT.txt. Initial test compile failed due to void/pointer assignment, corrected cast, then passed.
+- erreger_factory_levels_test: independent reset for every preset; 256 x 160 blocks; 40 reach final scale, 0 with peak below -40 dBFS. CSV included. Initial exploratory pass with consecutive loads showed 48, replaced by independent-reset test for fairer comparison.
+- GCC -O0 ASan/UBSan (halt on UBSan error): reverb impulse test and fmfxarp pass, no diagnostics. Not exhaustive.
+- Source comparison 25 unchanged upstream engine files, 6 changed, no upstream engine file names missing. See FUNCTIONAL_AUDIT.md.
+No Arduino target build, hardware test, GUI simulation, SD/NVS recovery simulation, exact T60 fitting, or hardware performance benchmark. No final binary.

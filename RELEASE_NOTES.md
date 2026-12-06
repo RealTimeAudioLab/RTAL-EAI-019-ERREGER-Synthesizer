@@ -1,4 +1,24 @@
-# RealTimeAudioLab Erreger V1.0.0 FINAL
+# RealTimeAudioLab Erreger V1.0.1 FINAL
+
+**GITHUB RELEASE AUDIT FIX4 · 2026-12-06**
+
+V1.0.1 RELEASE MODE wurde am 06.12.2026 vom Anwender auf Hardware bestätigt (Gesamtbestätigung; keine Einzelprotokolle oder gemessene Beschleunigung). FINAL enthält dieselben 51 Sketch-Dateien.
+
+V1.0.1 RELEASE MODE was confirmed working on hardware by the user on 6 December 2026 (overall confirmation; no individual test logs or measured speedup supplied). FINAL contains the identical 51 sketch files.
+
+```cpp
+#define RTAL_SERIAL_DEBUG  0
+#define RTAL_DSP_PROFILING 0
+```
+
+Edit `rtal_release_config.h` and rebuild to change the mode. `0/0` is the release default, `1/0` basic serial diagnostics, `1/1` full diagnostics, `0/1` internal profiling without serial output. With profiling off, `SY_PROF` is undefined. Static dual-core split, block deadline checks, internal error counters, meter/CLIP, DIN MIDI (`Serial1`) and native USB MIDI Device remain active. Core/ROM/library output is not controlled by these switches. Core Debug Level: None; USB CDC On Boot: Disabled for release, optional for diagnosis/upload. No measured target performance improvement is claimed.
+
+In `rtal_release_config.h` ändern und neu kompilieren: `0/0` Release, `1/0` Basisdiagnose, `1/1` vollständige Diagnose, `0/1` internes Profiling ohne Serial-Ausgabe. Bei deaktiviertem Profiling bleibt `SY_PROF` undefiniert. Statische Dual-Core-Aufteilung, Blockfristprüfung, interne Fehlerzähler, Pegel/CLIP, DIN-MIDI (`Serial1`) und natives USB-MIDI Device bleiben aktiv. ROM-, Core- und Bibliotheksmeldungen sind davon nicht zwingend betroffen. Core Debug Level: None; USB CDC On Boot: Disabled im Release, optional zur Diagnose/zum Upload. Eine gemessene Performance-Steigerung wird nicht behauptet.
+
+SD library and SD Card Builder V1.0.0 FINAL unchanged. No original factory banks or waves included. [Documentation](docs/README.md) · [Validation](VALIDATION/RESULTS.md) · [Firmware](firmware/README.md).
+
+## Historical V1.0.0 release notes
+
 
 **DE:** Hybrid-Synthesizer für ESP32-S3 / JC4827W543, 32 kHz, 256 Frames, 1–6 Stimmen, FM/Wavetable, Shimmer, ARP HOLD/SWING, DIN und bidirektionales USB-MIDI Device. 30 Default-CCs und 192 MIDI-Learn-Ziele. Kein USB-MIDI Host. RC2 hardwarebestätigt; FINAL-Quellstand mit bereinigten Namen. Vor Veröffentlichung FINAL kompilieren und kurz testen.
 

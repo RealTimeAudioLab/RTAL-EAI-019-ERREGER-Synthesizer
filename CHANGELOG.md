@@ -1,4 +1,13 @@
-# RealTimeAudioLab Erreger – V1.0.0 FINAL
+# RealTimeAudioLab Erreger — Changelog
+
+## V1.0.1 FINAL — RELEASE MODE & DSP EFFICIENCY (2026-12-06)
+
+- V1.0.1 RELEASE MODE was confirmed working on hardware by the user on 6 December 2026 (overall confirmation; no individual test logs or measured speedup supplied). FINAL contains the identical 51 sketch files.
+- Compile-time application Serial logging and detailed DSP profiling disabled by default; diagnostics remain selectable.
+- No changes to synthesis C files, MIDI/SD formats, hardware or sound assets.
+- Repository FIX4: update DE/EN READMEs and illustrated manuals/DSP analyses to REV5; preserve MIDI chart, hardware guides and SD builder V1.0.0.
+
+## V1.0.0 FINAL
 
 2026-11-27. Based on RC2, confirmed working by the user on hardware.
 

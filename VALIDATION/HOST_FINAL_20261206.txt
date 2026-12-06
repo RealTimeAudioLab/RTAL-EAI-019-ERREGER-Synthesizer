@@ -1,0 +1,586 @@
+state=67824 hash=cb6e95bd peakvoices=6
+filter/routing combinations=128 saturation modes=15 blocks=1989 peakvoices=6 endvoices=0
+LFO shapes=204 clock selections=60 matrix sources=28 destination codes=128 routes=9 unison/key mode combos=36 blocks=5271 peakvoices=6 endvoices=0
+six-voice power: OSC1=79.9471 OSC2=88.5811 both=216.22 mute=0, voices=6
+native CC33 and patch load restore original mixer; paired level commands OK
+factory tables=62 identical; cache=446400 bytes; all 69 osc3 modes + wave and FM sweep; peak=6 power=9719.16 end=0
+pitch A4 crossing estimate: 441.000 Hz
+FX modes=26 room selections=12 chorus shapes=6 delay shapes=6 phaser stages=6 dist types=12 delay clocks=20 arp modes=6 patterns=62 clocks=20 octaves=4 blocks=5211 peakvoices=6 endvoices=0
+ARP HOLD: 6 modes, chord latch/replacement, overlap, same-block off/on, hold off, arp off, pedal, EXT stop/start, CC120/123, patch reset passed
+INT: straight 31/31 blocks, swung 42/21 blocks
+EXT: straight 31/32 blocks, swung 41/21 blocks
+regular straight swing and triplet/pattern bypass PASS
+learned independent OSC levels and ordered native balance PASS
+HALF room=1 mode=2 first=32/2826 delta=87.31 ms energy=0.715534/0.720883
+HALF room=1 mode=3 first=32/2826 delta=87.31 ms energy=0.632537/0.851846
+HALF room=1 mode=4 first=30/30 delta=0.00 ms energy=0.64493/0.854144
+HALF room=2 mode=2 first=42/2836 delta=87.31 ms energy=0.509013/0.497528
+HALF room=2 mode=3 first=42/2836 delta=87.31 ms energy=0.459558/0.588397
+HALF room=2 mode=4 first=40/40 delta=0.00 ms energy=0.459149/0.588955
+HALF room=3 mode=2 first=54/2848 delta=87.31 ms energy=0.361238/0.359862
+HALF room=3 mode=3 first=54/2848 delta=87.31 ms energy=0.327624/0.41779
+HALF room=3 mode=4 first=52/52 delta=0.00 ms energy=0.329702/0.419341
+HALF room=4 mode=2 first=72/2866 delta=87.31 ms energy=0.286906/0.285748
+HALF room=4 mode=3 first=72/2866 delta=87.31 ms energy=0.264149/0.33661
+HALF room=4 mode=4 first=69/69 delta=0.00 ms energy=0.263864/0.342925
+FULL room=1 mode=2 first=26/2822 delta=87.38 ms energy=1.48994/1.51691
+FULL room=1 mode=3 first=26/2822 delta=87.38 ms energy=1.52005/1.79736
+FULL room=1 mode=4 first=25/25 delta=0.00 ms energy=1.5211/1.76616
+FULL room=2 mode=2 first=37/2833 delta=87.38 ms energy=1.08537/1.07221
+FULL room=2 mode=3 first=37/2833 delta=87.38 ms energy=1.17522/1.26779
+FULL room=2 mode=4 first=36/36 delta=0.00 ms energy=1.14255/1.23896
+FULL room=3 mode=2 first=50/2846 delta=87.38 ms energy=0.81144/0.802091
+FULL room=3 mode=3 first=50/2846 delta=87.38 ms energy=0.889823/0.953326
+FULL room=3 mode=4 first=49/49 delta=0.00 ms energy=0.899628/0.938167
+FULL room=4 mode=2 first=69/2865 delta=87.38 ms energy=0.65131/0.63641
+FULL room=4 mode=3 first=69/2865 delta=87.38 ms energy=0.723699/0.758042
+FULL room=4 mode=4 first=68/68 delta=0.00 ms energy=0.723038/0.764325
+56 reverb impulse cases PASS
+layer=0 grain=0 tail=0 energy=0.837519 (off 1.78691)
+layer=0 grain=0 tail=1 energy=1.34085 (off 1.78691)
+layer=0 grain=127 tail=0 energy=1.15249 (off 1.78691)
+layer=0 grain=127 tail=1 energy=1.34485 (off 1.78691)
+layer=1 grain=0 tail=0 energy=1.33536 (off 1.78691)
+layer=1 grain=0 tail=1 energy=1.61319 (off 1.78691)
+layer=1 grain=127 tail=0 energy=1.16731 (off 1.78691)
+layer=1 grain=127 tail=1 energy=1.64965 (off 1.78691)
+layer=2 grain=0 tail=0 energy=1.37105 (off 1.78691)
+layer=2 grain=0 tail=1 energy=1.61862 (off 1.78691)
+layer=2 grain=127 tail=0 energy=1.17427 (off 1.78691)
+layer=2 grain=127 tail=1 energy=1.66249 (off 1.78691)
+layer=3 grain=0 tail=0 energy=1.40324 (off 1.78691)
+layer=3 grain=0 tail=1 energy=1.94545 (off 1.78691)
+layer=3 grain=127 tail=0 energy=1.32379 (off 1.78691)
+layer=3 grain=127 tail=1 energy=2.20144 (off 1.78691)
+layer=4 grain=0 tail=0 energy=1.16836 (off 1.78691)
+layer=4 grain=0 tail=1 energy=1.21467 (off 1.78691)
+layer=4 grain=127 tail=0 energy=1.1183 (off 1.78691)
+layer=4 grain=127 tail=1 energy=1.22191 (off 1.78691)
+21 impulse cases + max-decay bypass; queued controls, matrix and off PASS; hot patch fullscale counts original=266 -6dB=0 -12dB=0
+SHIMMER ACTIVE state=67824 hash=d79c3a5e peakvoices=6
+Meter on/off audio hashes identical; peaks match I2S; clip original=140 muted=140 -9dB=0
+Pitch estimates A4 base=440.714 octave=881.429 tune450=450.714 Hz
+ARP output hooks: 6 modes, note-on=42 off=42 reset=6; no held notes after release
+Poly caps 1..6, all six unison settings, note stealing and all off PASS
+HOLD mode 1: no unscheduled note or panic; step phase preserved
+HOLD mode 2: no unscheduled note or panic; step phase preserved
+HOLD mode 3: no unscheduled note or panic; step phase preserved
+HOLD mode 4: no unscheduled note or panic; step phase preserved
+HOLD mode 5: no unscheduled note or panic; step phase preserved
+HOLD mode 6: no unscheduled note or panic; step phase preserved
+Synchronized START first step, STOP releases and freezes, CONTINUE resumes, restart step 1 PASS
+pages=37 controls=249 initial values in range
+30 default CCs, all 128 inputs per assignment, unique targets, reserved CC, shape endpoints, legacy migration and ERM2 clear retention PASS
+MIDI targets=192; all endpoints, CRC, reserved CC, duplicate map, running status/PC/clock parser PASS
+clock jitter, wrap, stop/timeout and preset CRC roundtrip passed
+RC1 CC feedback roundtrip: 28360 reachable-value cases, default ranges and all 192 learned targets PASS
+RC1 MIDI clock: all 128 BPM values, 60 seconds each, wraparound, start/stop and missed-tick accounting PASS
+37 GUI pages, 249 parameter/action entries, 192 MIDI targets PASS
+INT common phase agrees with 24 PPQN scheduler for all 128 tempos; EXT first edge, stop/continue PASS
+256 factory patches, 9 custom waves, INT/EXT tempo and arp stop/resume passed
+bank,slot,name,peak_dbfs,rms_dbfs,fullscale_samples
+A,000,j0kr waves,-18.28,-35.44,0
+A,001,KraftLd MS,-4.85,-19.69,0
+A,002,SuprNovaMS,-13.25,-26.32,0
+A,003,LdStrngzMS,-8.57,-22.79,0
+A,004,ClubbingMS,-1.50,-16.14,0
+A,005,Wicked  MS,-7.93,-22.35,0
+A,006,KraftLd2MS,0.00,-13.07,7
+A,007,JP Bass MS,-7.19,-16.18,0
+A,008,303Sync MS,-8.94,-17.58,0
+A,009,Hoboken MS,-5.46,-19.01,0
+A,010,Heaven  MS,-0.67,-15.66,0
+A,011,ChordMe MS,-9.31,-25.79,0
+A,012, N-R-G! MS,-2.10,-23.80,0
+A,013,TubeDstxMS,-9.99,-21.25,0
+A,014,PunchBssMS,-8.40,-28.51,0
+A,015,BombTraxMS,-7.43,-19.67,0
+A,016,DscotheqMS,-1.14,-15.99,0
+A,017,Crazy!!!MS,-11.77,-24.67,0
+A,018,KoolSawsMS,-1.64,-18.50,0
+A,019,PartyOn!MS,-2.03,-19.65,0
+A,020,PulsArp MS,-7.87,-21.96,0
+A,021,Hazard  MS,0.00,-20.57,11
+A,022,EuroStngMS,-5.75,-20.67,0
+A,023,Wraith  MS,-1.15,-18.36,0
+A,024,Wraith2 MS,-0.70,-16.06,0
+A,025,Cabinet MS,-21.50,-35.76,0
+A,026,AftrglowMS,-7.95,-22.59,0
+A,027,PowerPadMS,-0.59,-13.98,0
+A,028,EuroSaw MS,-5.04,-18.67,0
+A,029,EuroSaw2MS,0.00,-12.62,19
+A,030, GO ON! MS,0.00,-13.64,120
+A,031,EuroBassMS,-1.18,-14.60,0
+A,032,EuroSubBMS,0.00,-6.72,6589
+A,033,DropzoneMS,-1.68,-15.97,0
+A,034,MegaFuzzMS,-8.53,-20.97,0
+A,035,DarksideMS,-14.27,-27.05,0
+A,036,1 FingerMS,-2.92,-19.50,0
+A,037,OffbtDblMS,-5.73,-23.44,0
+A,038,RaverLneMS,0.00,-12.08,190
+A,039,MegaraveMS,0.00,-13.34,7
+A,040,ChilloutMS,-11.89,-26.44,0
+A,041,KrftworxMS,-1.35,-14.83,0
+A,042,IceDartsMS,0.00,-13.91,108
+A,043,PwrStackMS,-3.56,-18.46,0
+A,044,Spacy303MS,-6.76,-16.03,0
+A,045,Rvltn303MS,-4.31,-14.87,0
+A,046,R-Whip  MS,-3.93,-18.96,0
+A,047,TrncTipsMS,-5.87,-21.36,0
+A,048,Binary  MS,-6.86,-23.71,0
+A,049,AmbienceMS,-16.81,-30.80,0
+A,050,A-CutterMS,-9.31,-29.17,0
+A,051,Softie  MS,-11.59,-21.98,0
+A,052,CavePizzMS,-4.86,-24.04,0
+A,053,Circles MS,-2.65,-16.02,0
+A,054,Rising  MS,-5.73,-16.86,0
+A,055,FiltopiaMS,-3.86,-21.79,0
+A,056,Fltopia2MS,-7.39,-18.95,0
+A,057,Fltopia3MS,-4.28,-21.07,0
+A,058,BubblizeMS,-6.10,-23.73,0
+A,059,Tachyon MS,0.00,-10.75,119
+A,060,DaydreamMS,-9.11,-28.33,0
+A,061,Careful!MS,0.00,-16.28,6
+A,062,Re-Flex MS,-1.03,-12.86,0
+A,063,Alert!! MS,-7.00,-20.14,0
+A,064,FlngomatMS,0.00,-15.89,13
+A,065,X-FlangeMS,-4.03,-17.16,0
+A,066,CataclsmMS,-7.80,-20.54,0
+A,067,KemistryMS,-0.80,-14.88,0
+A,068,DryLand MS,-11.16,-26.53,0
+A,069,TekStepzMS,-1.00,-17.29,0
+A,070,MegaWattMS,0.00,-22.00,2
+A,071,Typhoon MS,0.00,-14.14,3
+A,072,Typhoon2MS,0.00,-13.56,16
+A,073,Typhoon3MS,0.00,-15.66,3
+A,074,Maniac! MS,0.00,-18.91,114
+A,075,DialFFM MS,-9.04,-18.89,0
+A,076,SyncStarMS,-6.70,-20.51,0
+A,077,Phuture MS,-0.70,-16.51,0
+A,078,ClubSub MS,-5.62,-14.37,0
+A,079,FMShaperMS,-5.42,-19.02,0
+A,080,E-motionMS,-4.60,-19.65,0
+A,081,PWFatty MS,-10.13,-24.66,0
+A,082,OldSkoolMS,-2.29,-17.49,0
+A,083,Public  MS,-2.09,-17.78,0
+A,084,LoFiVibeMS,-7.49,-28.33,0
+A,085,RckDaClbMS,-6.40,-19.00,0
+A,086,Plastic MS,-6.34,-17.20,0
+A,087,Pulsar  MS,0.00,-16.38,287
+A,088,AmbrStngMS,-8.09,-21.26,0
+A,089,UniBass MS,-16.05,-25.94,0
+A,090,UK'Bass MS,0.00,-10.04,1459
+A,091,SolidGoaMS,0.00,-10.73,486
+A,092,FatMoogyMS,0.00,-7.12,4523
+A,093,RawBlineMS,-5.22,-16.96,0
+A,094,Snapper MS,-4.11,-24.76,0
+A,095,InfinityMS,0.00,-12.52,18
+A,096, Lonely MS,-12.37,-24.78,0
+A,097,VocodrPdMS,-6.23,-19.87,0
+A,098,Vintage MS,-9.42,-23.03,0
+A,099,CrystalsMS,-2.30,-19.72,0
+A,100,Tri-AnglMS,-1.36,-13.93,0
+A,101,{TheOne}MS,-5.04,-22.09,0
+A,102,V...ger MS,0.00,-14.68,135
+A,103,HolywoodMS,-8.57,-21.66,0
+A,104,U-Punk  MS,-13.81,-21.64,0
+A,105,TriShaprMS,-8.79,-24.86,0
+A,106,CoolBlipMS,-0.92,-18.35,0
+A,107,TrnsfrmrMS,-6.87,-19.46,0
+A,108, Photex MS,0.00,-13.48,67
+A,109,AlroundrMS,-2.45,-15.84,0
+A,110,WhatThe.MS,0.00,-10.76,263
+A,111,TranceFXMS,-5.77,-21.30,0
+A,112,SquarDncMS,-10.08,-22.29,0
+A,113,ModMnstrMS,-2.23,-17.53,0
+A,114,Smoothy MS,-7.89,-17.92,0
+A,115,ChainSawMS,-6.63,-15.84,0
+A,116,StrburstMS,-8.95,-22.02,0
+A,117,AM Stab Me,-11.35,-33.37,0
+A,118,AM PLK DTN,-9.82,-33.16,0
+A,119,AM Melburn,-1.50,-22.94,0
+A,120,AM LitlFut,-3.42,-18.20,0
+A,121,AM Super8 ,-7.20,-18.46,0
+A,122,AM Believe,-9.38,-26.25,0
+A,123,AM JP-8080,-13.94,-26.04,0
+A,124,Analog 3O3,-9.27,-23.59,0
+A,125,Tb303Clone,-6.27,-19.55,0
+A,126,HearMy 303,-9.83,-20.85,0
+A,127,ACID WARS ,-8.92,-21.17,0
+B,000,AM Andrmda,-9.94,-21.95,0
+B,001,AM Desire ,-8.13,-22.01,0
+B,002,AM Altra  ,-8.47,-23.87,0
+B,003,AM Magic 5,-11.50,-25.01,0
+B,004,AM PLK Sky,-5.05,-32.34,0
+B,005,AM Polar  ,-1.05,-18.08,0
+B,006,AM Sync Up,-10.08,-23.57,0
+B,007,AM Oceanic,-14.33,-27.49,0
+B,008,AM Prophet,-8.59,-27.33,0
+B,009,AM Sawed  ,0.00,-11.37,74
+B,010,AM BluBird,-9.96,-28.47,0
+B,011,AM WntRain,-9.22,-21.32,0
+B,012,AM Moooor ,-12.76,-19.55,0
+B,013,AM Helsnki,-9.55,-22.42,0
+B,014,AM Unison ,-4.93,-23.04,0
+B,015,AM TI Phat,-5.36,-20.92,0
+B,016,AylasDream,-4.32,-16.82,0
+B,017,Substance ,-12.51,-27.65,0
+B,018,PowerCore ,-7.43,-23.40,0
+B,019,DJs Dream ,-2.31,-15.01,0
+B,020,Rare Power,-16.12,-27.02,0
+B,021,QvsVirus  ,-1.39,-15.59,0
+B,022,QvsVirus 2,-7.09,-19.83,0
+B,023,Minigeddon,-7.19,-20.59,0
+B,024, Buzzler  ,-0.07,-13.45,0
+B,025,Com Synth ,-8.87,-29.91,0
+B,026,Phorce    ,-2.26,-16.51,0
+B,027, Overkill ,-2.32,-16.81,0
+B,028, Braaatz  ,0.00,-24.08,5
+B,029,TrnceScape,-3.79,-18.47,0
+B,030, UK-Pikes1,-4.57,-24.87,0
+B,031, UK-PikesX,-9.30,-30.98,0
+B,032, SuperSync,-1.96,-16.06,0
+B,033,JP80SprSaw,0.00,-4.99,1399
+B,034, Broad XTC,-4.01,-26.98,0
+B,035,Teardrops ,-8.08,-27.97,0
+B,036,CrispyBlip,-2.87,-21.88,0
+B,037,Midnight  ,-2.64,-22.56,0
+B,038,Vanguard  ,-10.38,-22.50,0
+B,039,Razorblade,-2.95,-19.09,0
+B,040,Woodbass  ,-7.78,-25.58,0
+B,041,Monsterpck,-2.25,-22.49,0
+B,042,TranceBass,-6.69,-23.26,0
+B,043,The Chase ,-9.31,-23.83,0
+B,044,Mr.Oizo   ,-3.63,-18.92,0
+B,045,Beasty    ,0.00,-10.18,590
+B,046,RaveOluton,-2.83,-23.32,0
+B,047,Kickin'   ,-20.89,-36.75,0
+B,048,JunoMoon  ,0.00,-9.40,1241
+B,049,Networx   ,-1.37,-13.47,0
+B,050,FreshStyle,0.00,-9.94,1083
+B,051,PW~Attack ,-1.23,-16.62,0
+B,052,Bas'nMlody,0.00,-12.11,5
+B,053,Robotronic,-5.36,-23.87,0
+B,054, RevBass  ,0.00,-6.14,8972
+B,055, TriCobalt,0.00,-8.87,1531
+B,056, HouseTip ,0.00,-10.14,1214
+B,057, Fluppy   ,-0.91,-13.77,0
+B,058, DreamBass,0.00,-17.16,318
+B,059, DreamPick,0.00,-21.58,86
+B,060, C64 Power,-12.28,-23.77,0
+B,061,Kult ARP  ,-11.42,-26.66,0
+B,062,Kult Lead ,-5.62,-19.54,0
+B,063, Commodore,-15.30,-22.65,0
+B,064,GrandOpen ,-2.82,-16.30,0
+B,065, Phantasma,-8.25,-22.04,0
+B,066, Dreamer  ,-9.24,-23.57,0
+B,067,Sunstroke ,-8.43,-23.11,0
+B,068,Alone     ,-10.41,-23.63,0
+B,069,Armageddon,-8.28,-22.33,0
+B,070,PlanetaryX,-15.26,-30.16,0
+B,071,Ice Age   ,-10.62,-25.57,0
+B,072,High Pad  ,-14.42,-27.89,0
+B,073,MoonShades,-7.52,-21.35,0
+B,074,SpaceWreck,-9.38,-23.32,0
+B,075,UltraWarm ,-5.55,-21.16,0
+B,076,Voyager   ,-6.79,-19.92,0
+B,077,Rhythmix  ,-6.29,-24.04,0
+B,078,RhythmixV2,-4.89,-19.11,0
+B,079,Push Gater,-5.88,-22.43,0
+B,080,Synctron  ,-19.39,-31.25,0
+B,081,5 Elements,-14.29,-31.50,0
+B,082,Penetrator,-5.64,-22.53,0
+B,083,Fuzzliner ,-11.27,-23.96,0
+B,084,X Pandist ,-2.88,-25.68,0
+B,085, Time2Club,-7.09,-27.64,0
+B,086, PowerSID ,-3.84,-19.21,0
+B,087,LostInSpce,-3.71,-25.01,0
+B,088,Aggressor ,-5.90,-19.35,0
+B,089,Distort Me,-5.31,-29.05,0
+B,090,DaftGuitar,-8.11,-19.73,0
+B,091, Q -Tip   ,-10.00,-24.69,0
+B,092,OBY-LEAD  ,-1.53,-14.37,0
+B,093,BrokenGate,0.00,-17.75,72
+B,094,DnceNation,-9.61,-23.87,0
+B,095,GhstnGobln,-12.64,-25.69,0
+B,096,Simplicus ,-6.81,-23.37,0
+B,097,Chaos Inc.,-10.97,-25.18,0
+B,098,Quasar    ,0.00,-11.38,38
+B,099,Aviator   ,-5.05,-19.83,0
+B,100,PickMeUp  ,-0.13,-25.09,0
+B,101,Tekknitzer,-7.87,-20.52,0
+B,102,Pseudo Saw,0.00,-14.90,47
+B,103,Transfer  ,-10.75,-30.73,0
+B,104,SpaceBrass,-4.74,-20.72,0
+B,105,Ancient~  ,-17.31,-23.44,0
+B,106,Teramagica,-7.21,-20.63,0
+B,107, Shredder ,-6.39,-17.78,0
+B,108, Thick One,-11.97,-31.34,0
+B,109,HarshPulse,-10.46,-27.86,0
+B,110,HoverModif,-13.50,-30.94,0
+B,111,PlasmaFire,-3.46,-16.01,0
+B,112,PW Basss  ,-3.74,-24.56,0
+B,113,WesternDig,-1.94,-26.78,0
+B,114,Sqaroid   ,-2.15,-14.52,0
+B,115,PitchSaw  ,-3.21,-15.51,0
+B,116, DarkBreed,-17.57,-22.05,0
+B,117, Pulse P41,-5.46,-24.18,0
+B,118, BuzzlerV3,-2.54,-17.06,0
+B,119, X Focus  ,-9.39,-25.61,0
+B,120, Ruff Saw ,-0.44,-15.15,0
+B,121, Time2Club,-7.09,-27.64,0
+B,122, PowerSID ,-3.84,-19.21,0
+B,123, Kinetix  ,-7.83,-24.38,0
+B,124, Kinetix  ,-7256 presets, 40 reached final full scale, 0 peak below -40 dBFS
+.84,-24.37,0
+B,125,The Horns ,-2.18,-13.25,0
+B,126, IvoryBass,-3.24,-16.60,0
+B,127,Basstation,0.00,-15.15,47
+U118 Halo Pad   energy=425.362 peakvoices=6 shimmer=1
+U119 Glass Keys energy=67.349 peakvoices=6 shimmer=1
+U120 Fifth Sky  energy=997.971 peakvoices=6 shimmer=1
+U121 Deep Aura  energy=417.358 peakvoices=6 shimmer=1
+U122 Star Bells energy=53.755 peakvoices=6 shimmer=1
+U123 Orbit Arp  energy=14.766 peakvoices=4 shimmer=1
+U124 Moon Choir energy=1009.773 peakvoices=6 shimmer=1
+U125 Ice Drone  energy=1221.744 peakvoices=6 shimmer=1
+U126 Soft Lead  energy=119.176 peakvoices=6 shimmer=1
+U127 Nebula FM  energy=338.413 peakvoices=6 shimmer=1
+10 demos, ERR1/ERR2 CRC, ERM2 sentinel migration and ERM3 shimmer mapping PASS
+slot,name,velocity,peak_dbfs,rms_dbfs,clip_samples,max_voices
+P000,Warm Saw  ,100,-19.43,-32.66,0,6
+P000,Warm Saw  ,127,-20.10,-32.67,0,6
+P001,Twin Pulse,100,-17.03,-32.01,0,6
+P001,Twin Pulse,127,-17.83,-32.06,0,6
+P002,Soft Brass,100,-20.13,-33.94,0,6
+P002,Soft Brass,127,-19.99,-34.07,0,6
+P003,Velvet Tri,100,-16.32,-29.17,0,6
+P003,Velvet Tri,127,-16.29,-29.13,0,6
+P004,Reso Sweep,100,-23.37,-36.97,0,6
+P004,Reso Sweep,127,-23.72,-36.88,0,6
+P005,PWM String,100,-15.49,-28.96,0,6
+P005,PWM String,127,-15.26,-28.92,0,6
+P006,Brite Poly,100,-19.38,-33.02,0,6
+P006,Brite Poly,127,-19.22,-33.18,0,6
+P007,Dark Poly ,100,-15.49,-29.20,0,6
+P007,Dark Poly ,127,-16.11,-29.24,0,6
+P008,Octave Saw,100,-17.30,-32.12,0,6
+P008,Octave Saw,127,-17.21,-32.27,0,6
+P009,Sync Brass,100,-18.97,-34.15,0,6
+P009,Sync Brass,127,-18.97,-34.15,0,6
+P010,Sub Pulse ,100,-24.56,-35.51,0,1
+P010,Sub Pulse ,127,-24.56,-35.35,0,1
+P011,Deep Sine ,100,-23.94,-31.17,0,1
+P011,Deep Sine ,127,-23.94,-31.14,0,1
+P012,Acid Bite ,100,-30.45,-48.99,0,1
+P012,Acid Bite ,127,-30.45,-49.03,0,1
+P013,Rubber    ,100,-27.48,-40.68,0,1
+P013,Rubber    ,127,-27.48,-40.68,0,1
+P014,FM Sub    ,100,-23.39,-33.69,0,1
+P014,FM Sub    ,127,-23.39,-33.69,0,1
+P015,Wide Bass ,100,-25.57,-37.52,0,2
+P015,Wide Bass ,127,-25.92,-37.77,0,2
+P016,Pluck Bass,100,-26.59,-52.33,0,1
+P016,Pluck Bass,127,-26.59,-52.23,0,1
+P017,Hollow Sub,100,-25.94,-35.57,0,1
+P017,Hollow Sub,127,-25.94,-35.50,0,1
+P018,Grind Bass,100,-23.82,-36.15,0,1
+P018,Grind Bass,127,-23.82,-36.10,0,1
+P019,Octo Bass ,100,-24.97,-39.05,0,1
+P019,Octo Bass ,127,-24.97,-39.05,0,1
+P020,FM Tines  ,100,-15.45,-34.61,0,6
+P020,FM Tines  ,127,-15.45,-34.61,0,6
+P021,Glass EP  ,100,-14.99,-32.51,0,6
+P021,Glass EP  ,127,-14.99,-32.55,0,6
+P022,FM Reed   ,100,-15.07,-30.77,0,6
+P022,FM Reed   ,127,-15.07,-30.78,0,6
+P023,Vibe Keys ,100,-14.72,-32.19,0,6
+P023,Vibe Keys ,127,-14.72,-32.25,0,6
+P024,Toy Keys  ,100,-14.93,-38.52,0,6
+P024,Toy Keys  ,127,-14.95,-38.52,0,6
+P025,FM Organ  ,100,-10.03,-22.60,0,6
+P025,FM Organ  ,127,-9.70,-22.66,0,6
+P026,Metal EP  ,100,-15.41,-35.64,0,6
+P026,Metal EP  ,127,-15.41,-35.64,0,6
+P027,Mallet FM ,100,-15.59,-37.18,0,6
+P027,Mallet FM ,127,-15.59,-37.18,0,6
+P028,Soft FM   ,100,-14.45,-32.11,0,6
+P028,Soft FM   ,127,-14.43,-32.09,0,6
+P029,FM Clav   ,100,-15.88,-37.81,0,6
+P029,FM Clav   ,127,-15.88,-37.80,0,6
+P030,Mono Saw  ,100,-24.02,-36.52,0,1
+P030,Mono Saw  ,127,-24.03,-36.43,0,1
+P031,Laser Sync,100,-21.17,-39.06,0,1
+P031,Laser Sync,127,-21.17,-39.06,0,1
+P032,Pulse Lead,100,-24.43,-35.87,0,1
+P032,Pulse Lead,127,-24.43,-35.90,0,1
+P033,Tri Solo  ,100,-21.95,-29.94,0,1
+P033,Tri Solo  ,127,-21.95,-29.99,0,1
+P034,Oct Lead  ,100,-23.41,-37.17,0,1
+P034,Oct Lead  ,127,-23.41,-37.16,0,1
+P035,Fat Solo  ,100,-20.65,-32.52,0,3
+P035,Fat Solo  ,127,-21.22,-32.77,0,3
+P036,FM Solo   ,100,-21.73,-32.91,0,1
+P036,FM Solo   ,127,-21.73,-32.91,0,1
+P037,Nasal Lead,100,-27.05,-43.61,0,1
+P037,Nasal Lead,127,-27.05,-43.60,0,1
+P038,Echo Lead ,100,-25.42,-36.53,0,1
+P038,Echo Lead ,127,-25.54,-36.30,0,1
+P039,Ring Solo ,100,-20.59,-32.14,0,1
+P039,Ring Solo ,127,-20.59,-32.23,0,1
+P040,Table 11  ,100,-18.74,-33.76,0,6
+P040,Table 11  ,127,-18.62,-33.64,0,6
+P041,Table 18  ,100,-17.63,-34.25,0,6
+P041,Table 18  ,127,-18.02,-34.33,0,6
+P042,Table 24  ,100,-17.95,-35.88,0,6
+P042,Table 24  ,127,-17.95,-35.93,0,6
+P043,Table 31  ,100,-15.17,-28.61,0,6
+P043,Table 31  ,127,-15.31,-28.55,0,6
+P044,Table 38  ,100,-19.05,-36.06,0,6
+P044,Table 38  ,127,-19.12,-36.00,0,6
+P045,Table 45  ,100,-15.99,-32.48,0,6
+P045,Table 45  ,127,-15.99,-32.42,0,6
+P046,Table 52  ,100,-18.35,-33.55,0,6
+P046,Table 52  ,127,-18.49,-33.55,0,6
+P047,Table 59  ,100,-16.97,-31.28,0,6
+P047,Table 59  ,127,-16.72,-31.29,0,6
+P048,Morph Path,100,-17.85,-32.49,0,6
+P048,Morph Path,127,-17.84,-32.43,0,6
+P049,Wave Split,100,-23.38,-38.78,0,6
+P049,Wave Split,127,-23.96,-38.80,0,6
+P050,Slow Glass,100,-11.38,-23.65,0,6
+P050,Slow Glass,127,-11.88,-23.57,0,6
+P051,Cloud Saw ,100,-16.30,-30.39,0,6
+P051,Cloud Saw ,127,-18.07,-30.40,0,6
+P052,Soft Choir,100,-15.10,-28.58,0,6
+P052,Soft Choir,127,-16.03,-28.75,0,6
+P053,Air String,100,-15.75,-29.63,0,6
+P053,Air String,127,-15.97,-30.12,0,6
+P054,Dark Mist ,100,-14.64,-26.87,0,6
+P054,Dark Mist ,127,-14.49,-26.84,0,6
+P055,Harm Pad  ,100,-12.24,-25.51,0,6
+P055,Harm Pad  ,127,-12.33,-25.44,0,6
+P056,Wide Sky  ,100,-15.55,-29.19,0,6
+P056,Wide Sky  ,127,-14.30,-29.17,0,6
+P057,Phase Air ,100,-11.75,-24.12,0,6
+P057,Phase Air ,127,-11.89,-23.95,0,6
+P058,Night Pad ,100,-14.51,-27.16,0,6
+P058,Night Pad ,127,-14.95,-27.16,0,6
+P059,Bloom Pad ,100,-18.77,-31.41,0,6
+P059,Bloom Pad ,127,-18.81,-31.25,0,6
+P060,Wire Pluck,100,-18.18,-42.27,0,6
+P060,Wire Pluck,127,-18.12,-42.12,0,6
+P061,Soft Harp ,100,-10.78,-31.66,0,6
+P061,Soft Harp ,127,-10.76,-31.64,0,6
+P062,Saw Pluck ,100,-20.97,-41.98,0,6
+P062,Saw Pluck ,127,-20.97,-41.99,0,6
+P063,Muted Pick,100,-18.30,-42.50,0,6
+P063,Muted Pick,127,-18.33,-42.63,0,6
+P064,Digi Pick ,100,-9.31,-36.38,0,6
+P064,Digi Pick ,127,-9.32,-36.37,0,6
+P065,Ring Pluck,100,-8.76,-33.34,0,6
+P065,Ring Pluck,127,-8.78,-33.35,0,6
+P066,Echo Pick ,100,-19.83,-43.69,0,6
+P066,Echo Pick ,127,-19.89,-43.63,0,6
+P067,Brite Pick,100,-15.75,-40.59,0,6
+P067,Brite Pick,127,-15.75,-40.62,0,6
+P068,Wood Pick ,100,-11.16,-33.36,0,6
+P068,Wood Pick ,127,-11.16,-33.37,0,6
+P069,Short Pizz,100,-21.79,-47.90,0,6
+P069,Short Pizz,127,-21.78,-48.23,0,6
+P070,Drawbar   ,100,-8.23,-21.35,0,6
+P070,Drawbar   ,127,-7.99,-21.39,0,6
+P071,Reed Organ,100,-14.03,-28.10,0,6
+P071,Reed Organ,127,-13.84,-27.96,0,6
+P072,Pipe Air  ,100,-8.57,-23.18,0,6
+P072,Pipe Air  ,127,-10.65,-23.19,0,6
+P073,Combo Keys,100,-12.94,-26.97,0,6
+P073,Combo Keys,127,-11.76,-26.89,0,6
+P074,Rotary Key,100,-9.34,-23.47,0,6
+P074,Rotary Key,127,-9.50,-23.59,0,6
+P075,Brass Hit ,100,-21.83,-34.62,0,6
+P075,Brass Hit ,127,-20.82,-34.65,0,6
+P076,Horn Duo  ,100,-14.76,-30.95,0,6
+P076,Horn Duo  ,127,-14.80,-31.01,0,6
+P077,Soft Reed ,100,-13.47,-26.61,0,6
+P077,Soft Reed ,127,-13.57,-26.72,0,6
+P078,Wide Brass,100,-19.03,-32.99,0,6
+P078,Wide Brass,127,-18.71,-32.94,0,6
+P079,Synth Tuba,100,-18.13,-31.29,0,6
+P079,Synth Tuba,127,-18.13,-31.29,0,6
+P080,Up Pulse  ,100,-25.61,-38.47,0,3
+P080,Up Pulse  ,127,-25.61,-38.25,0,3
+P081,Down Saw  ,100,-24.18,-37.92,0,6
+P081,Down Saw  ,127,-24.29,-38.06,0,6
+P082,Swing Key ,100,-20.25,-33.44,0,6
+P082,Swing Key ,127,-20.25,-33.44,0,6
+P083,Tri Arp   ,100,-20.92,-32.49,0,6
+P083,Tri Arp   ,127,-20.92,-32.53,0,6
+P084,Random Arc,100,-23.54,-37.25,0,6
+P084,Random Arc,127,-20.63,-37.20,0,6
+P085,Chord Step,100,-16.61,-34.37,0,6
+P085,Chord Step,127,-16.54,-34.22,0,6
+P086,Played Seq,100,-25.61,-38.86,0,4
+P086,Played Seq,127,-25.37,-38.90,0,4
+P087,Pattern 17,100,-19.92,-33.10,0,6
+P087,Pattern 17,127,-19.81,-33.23,0,6
+P088,Octo Steps,100,-25.62,-38.73,0,6
+P088,Octo Steps,127,-25.56,-38.06,0,6
+P089,Slow Steps,100,-25.17,-38.52,0,3
+P089,Slow Steps,127,-24.28,-38.01,0,3
+P090,FM Bell   ,100,-10.90,-27.44,0,6
+P090,FM Bell   ,127,-10.90,-27.44,0,6
+P091,Tiny Chime,100,-11.11,-30.68,0,6
+P091,Tiny Chime,127,-11.11,-30.66,0,6
+P092,Wood Block,100,-15.42,-42.24,0,6
+P092,Wood Block,127,-15.36,-42.23,0,6
+P093,Tin Strike,100,-9.10,-34.34,0,6
+P093,Tin Strike,127,-9.09,-34.33,0,6
+P094,Soft Gong ,100,-11.31,-28.11,0,6
+P094,Soft Gong ,127,-11.31,-28.03,0,6
+P095,Noise Tap ,100,-14.72,-39.31,0,6
+P095,Noise Tap ,127,-14.72,-39.31,0,6
+P096,Digi Tom  ,100,-12.76,-36.35,0,6
+P096,Digi Tom  ,127,-12.76,-36.35,0,6
+P097,Pling     ,100,-11.55,-35.11,0,6
+P097,Pling     ,127,-11.55,-35.11,0,6
+P098,Bell Choir,100,-10.47,-28.64,0,6
+P098,Bell Choir,127,-10.47,-28.63,0,6
+P099,Spark Hit ,100,-11.24,-38.17,0,6
+P099,Spark Hit ,127,-11.24,-38.14,0,6
+P100,Vortex    ,100,-15.05,-28.73,0,6
+P100,Vortex    ,127,-15.50,-28.68,0,6
+P101,Static Air,100,-22.99,-36.79,0,6
+P101,Static Air,127,-24.20,-36.71,0,6
+P102,Ring Storm,100,-7.90,-22.90,0,6
+P102,Ring Storm,127,-8.09,-22.96,0,6
+P103,AlienSweep,100,-18.00,-32.50,0,6
+P103,AlienSweep,127,-18.01,-32.50,0,6
+P104,Bit Clouds,100,-15.95,-29.19,0,6
+P104,Bit Clouds,127,-16.09,-29.18,0,6
+P105,Noise Halo,100,-13.02,-25.05,0,6
+P105,Noise Halo,127,-12.21,-25.09,0,6
+P106,Orbit FX  ,100,-17.03,-30.41,0,6
+P106,Orbit FX  ,127,-16.29,-30.51,0,6
+P107,Ice Metal ,100,-14.50,-26.13,0,6
+P107,Ice Metal ,127,-14.50,-26.07,0,6
+P108,Filter Lab,100,-19.05,-32.51,0,6
+P108,Filter Lab,127,-19.54,-32.64,0,6
+P109,Slow Pulse,100,-16.63,-29.45,0,6
+P109,Slow Pulse,127,-15.95,-29.37,0,6
+P110,Dawn Halo ,100,-11.14,-23.01,0,6
+P110,Dawn Halo ,127,-11.52,-23.53,0,6
+P111,Fifth Rain,100,-16.51,-35.22,0,6
+P111,Fifth Rain,127,-16.51,-34.51,0,6
+P112,Low Aurora,100,-8.98,-22.34,0,6
+P112,Low Aurora,127,-9.43,-22.32,0,6
+P113,Star Choir,100,-9.97,-23.60,0,6
+P113,Star Choir,127,-9.50,-23.35,0,6
+P114,CrystalAir,100,-11.33,-23.77,0,6
+P114,CrystalAir,127,-11.60,-23.79,0,6
+P115,Soft Orbit,100,-14.74,-28.15,0,6
+P115,Soft Orbit,127,-15.14,-28.36,0,6
+P116,Echo Prism,100,-16.84,-31.72,0,6
+P116,Echo Prism,127,-16.21,-31.61,0,6
+P117,Deep Space,100,-8.64,-21.11,0,6
+P117,Deep Space,127,-7.57,-20.89,0,6

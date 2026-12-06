@@ -2,7 +2,7 @@
 
 ### Advanced Virtual Analog, Wavetable & FM Synthesizer for ESP32-S3
 
-![Release](https://img.shields.io/badge/release-V1.0.0_FINAL-blue) ![Platform](https://img.shields.io/badge/platform-ESP32--S3-blue) ![Audio](https://img.shields.io/badge/audio-32_kHz%2F256_frames-blue) ![Polyphony](https://img.shields.io/badge/voices-6-brightgreen)
+![Release](https://img.shields.io/badge/release-V1.0.1_FINAL-blue) ![Platform](https://img.shields.io/badge/platform-ESP32--S3-blue) ![Audio](https://img.shields.io/badge/audio-32_kHz%2F256_frames-blue) ![Polyphony](https://img.shields.io/badge/voices-6-brightgreen)
 
 [Deutsch](README_DE.md) · [GUI reference](images/README.md) · [Teaser gallery](images/TEASER_GALLERY.md) · [Documentation](docs/README.md) · [SD Card Builder](tools/SD_CARD_BUILDER/README.md)
 
@@ -12,20 +12,32 @@
 
 Erreger ports selected parts of **j0kerpack's InfeKt-FM1 V1.19.8** synthesis engine to the RTAL ESP32-S3 platform and extends it with a native touchscreen editor, real-time integration, MIDI performance features and an original sound library. It is not the original FM-1 firmware or an official Access Virus product.
 
+## V1.0.1 FINAL — RELEASE MODE & DSP EFFICIENCY
+
+V1.0.1 RELEASE MODE was confirmed working on hardware by the user on 6 December 2026 (overall confirmation; no individual test logs or measured speedup supplied). FINAL contains the identical 51 sketch files.
+
+```cpp
+#define RTAL_SERIAL_DEBUG  0
+#define RTAL_DSP_PROFILING 0
+```
+
+Edit `rtal_release_config.h` and rebuild to change the mode. `0/0` is the release default, `1/0` basic serial diagnostics, `1/1` full diagnostics, `0/1` internal profiling without serial output. With profiling off, `SY_PROF` is undefined. Static dual-core split, block deadline checks, internal error counters, meter/CLIP, DIN MIDI (`Serial1`) and native USB MIDI Device remain active. Core/ROM/library output is not controlled by these switches. Core Debug Level: None; USB CDC On Boot: Disabled for release, optional for diagnosis/upload. No measured target performance improvement is claimed.
+
+[Release notes](RELEASE_NOTES.md) · [Firmware / Build](firmware/README.md) · [Validation](VALIDATION/RESULTS.md)
+
 ## Design and sound demo
 
 ![Enclosure preview](images/teaser/erreger-enclosure.jpg)
 
 *Enclosure design preview; physical control assignments are not specified.*
 
-Sound demo:
+Sound demo from the previous GitHub teaser:
 
-https://github.com/user-attachments/assets/a4ddd0f9-e558-465d-97c9-73c20bf08eb1
-
+https://github.com/user-attachments/assets/b95629f8-60cc-425b-96e1-e71230a4c7c6
 
 ## Synthesis architecture and RTAL extensions
 
-| Area | V1.0.0 FINAL |
+| Area | V1.0.1 FINAL |
 |---|---|
 | Synthesis | Three oscillator sections, waveform/wavetable selection, shape, FM/sync, MIX and OSC MOD |
 | Filters | Dual filters, flexible routing, amplifier and filter envelopes |
@@ -57,7 +69,7 @@ Thanks to J0KERPACK, Manuel Schleis (Vengeance Sound), Alan Marcero and Sete. [S
 
 [Build](firmware/README.md) · [USER 128 ZIP](sd_card_content/RTAL_USER_128.ZIP) · [SD installation](sd_card_content/README_PRESETS.md) · [Hardware status](schematic/README.md) · [Validation](VALIDATION/README.md) · [License](LICENSE) · [Credits and provenance](UPSTREAM/README.md) · [Release notes](RELEASE_NOTES.md) · [Release checklist](RELEASE_CHECKLIST.md)
 
-**Distribution scope:** 128 RTAL USER recipes. Optional original assets are available from the upstream download above, subject to permitted use. [Asset rights](sd_card_content/ASSET_RIGHTS.md). Schematic V1.0.1 is a development reference pending electrical review; separate FINAL target compile and smoke test remain outstanding.
+**Distribution scope:** 128 RTAL USER recipes. Optional original assets are available from the upstream download above, subject to permitted use. [Asset rights](sd_card_content/ASSET_RIGHTS.md). Schematic V1.0.1 is a development reference pending electrical review; V1.0.1 has overall user hardware confirmation.
 
 ## Current interface
 
@@ -88,7 +100,7 @@ JC4827W543 (ESP32-S3, 480 × 272 NV3041A QSPI, GT911 touch), 4 MB flash, OPI PSR
 
 ## Validation and outlook
 
-RC2 was confirmed working on 27 November 2026. V1.0.0 FINAL is a naming and release cleanup of that baseline, not a new DSP version. A fresh FINAL build and hardware smoke test have not been separately recorded. The 8 ms block deadline is not measured end-to-end latency. Further DSP optimization and a PC sound design studio are potential future extensions, not promised FINAL features.
+V1.0.1 RELEASE MODE was confirmed working on hardware by the user on 6 December 2026 (overall confirmation; no individual test logs or measured speedup supplied). FINAL contains the identical 51 sketch files. Host regression logs from 5 December are identical for V1.0.0, V1.0.1 release and diagnostic builds (586 lines each). The 8 ms block deadline is not measured end-to-end latency. The PC sound design studio and own factory sounds remain future proposals.
 
 ## Attribution and license
 

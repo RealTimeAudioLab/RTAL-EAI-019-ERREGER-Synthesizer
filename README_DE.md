@@ -2,7 +2,7 @@
 
 ### Fortschrittlicher Virtual-Analog-, Wavetable- und FM-Synthesizer für ESP32-S3
 
-![Release](https://img.shields.io/badge/release-V1.0.0_FINAL-blue) ![Platform](https://img.shields.io/badge/platform-ESP32--S3-blue) ![Audio](https://img.shields.io/badge/audio-32_kHz%2F256_frames-blue) ![Polyphony](https://img.shields.io/badge/voices-6-brightgreen)
+![Release](https://img.shields.io/badge/release-V1.0.1_FINAL-blue) ![Platform](https://img.shields.io/badge/platform-ESP32--S3-blue) ![Audio](https://img.shields.io/badge/audio-32_kHz%2F256_frames-blue) ![Polyphony](https://img.shields.io/badge/voices-6-brightgreen)
 
 [English](README.md) · [GUI reference](images/README.md) · [Teaser gallery](images/TEASER_GALLERY.md) · [Documentation](docs/README.md)
 
@@ -11,6 +11,19 @@
 **Ein eigenständiges Instrument für lebendige Wavetable-Texturen, FM-Klänge, expressive Leads und räumliche Shimmer-Flächen.**
 
 Erreger portiert ausgewählte Teile der InfeKt-FM1 V1.19.8 Syntheseengine von **j0kerpack** auf die RTAL ESP32-S3-Plattform und erweitert sie durch eine native Touch-Oberfläche, Echtzeitintegration, MIDI-Performance und eigene Klangbibliotheken. Es ist keine Original-FM-1-Firmware und kein offizielles Access-Virus-Produkt.
+
+## V1.0.1 FINAL — RELEASE MODE & DSP EFFICIENCY
+
+V1.0.1 RELEASE MODE wurde am 06.12.2026 vom Anwender auf Hardware bestätigt (Gesamtbestätigung; keine Einzelprotokolle oder gemessene Beschleunigung). FINAL enthält dieselben 51 Sketch-Dateien.
+
+```cpp
+#define RTAL_SERIAL_DEBUG  0
+#define RTAL_DSP_PROFILING 0
+```
+
+In `rtal_release_config.h` ändern und neu kompilieren: `0/0` Release, `1/0` Basisdiagnose, `1/1` vollständige Diagnose, `0/1` internes Profiling ohne Serial-Ausgabe. Bei deaktiviertem Profiling bleibt `SY_PROF` undefiniert. Statische Dual-Core-Aufteilung, Blockfristprüfung, interne Fehlerzähler, Pegel/CLIP, DIN-MIDI (`Serial1`) und natives USB-MIDI Device bleiben aktiv. ROM-, Core- und Bibliotheksmeldungen sind davon nicht zwingend betroffen. Core Debug Level: None; USB CDC On Boot: Disabled im Release, optional zur Diagnose/zum Upload. Eine gemessene Performance-Steigerung wird nicht behauptet.
+
+[Release notes](RELEASE_NOTES.md) · [Firmware / Build](firmware/README.md) · [Validation](VALIDATION/RESULTS.md)
 
 ## Design und Sounddemo
 
@@ -24,7 +37,7 @@ https://github.com/user-attachments/assets/b95629f8-60cc-425b-96e1-e71230a4c7c6
 
 ## Klangarchitektur und RTAL-Erweiterungen
 
-| Bereich | V1.0.0 FINAL |
+| Bereich | V1.0.1 FINAL |
 |---|---|
 | Synthese | Drei Oszillatorbereiche, Wellenform-/Wavetable-Auswahl, Shape, FM/Sync, MIX und OSC MOD |
 | Filter | Zwei Filter, flexibles Routing, Amplituden- und Filterhüllkurven |
@@ -56,7 +69,7 @@ Vielen Dank an J0KERPACK, Manuel Schleis (Vengeance Sound), Alan Marcero und Set
 
 [Build](firmware/README.md) · [USER 128 ZIP](sd_card_content/RTAL_USER_128.ZIP) · [SD-Installation](sd_card_content/README_PRESETS.md) · [Hardwarestatus](schematic/README.md) · [Validierung](VALIDATION/README.md) · [Lizenz](LICENSE) · [Credits und Herkunft](UPSTREAM/README.md) · [Release Notes](RELEASE_NOTES.md) · [Freigabecheckliste](RELEASE_CHECKLIST.md)
 
-**Lieferumfang:** 128 RTAL-USER-Klangrezepte. Originaldaten ausschließlich über den oben genannten Originaldownload beziehen, soweit die Nutzung zulässig ist. [Asset-Rechte](sd_card_content/ASSET_RIGHTS.md). Schaltplan V1.0.1 als Entwicklungsreferenz, elektrische Prüfung offen; gesonderte FINAL-Zielkompilierung und Hardware-Kurztest offen.
+**Lieferumfang:** 128 RTAL-USER-Klangrezepte. Originaldaten ausschließlich über den oben genannten Originaldownload beziehen, soweit die Nutzung zulässig ist. [Asset-Rechte](sd_card_content/ASSET_RIGHTS.md). Schaltplan V1.0.1 als Entwicklungsreferenz, elektrische Prüfung offen; V1.0.1 insgesamt hardwarebestätigt.
 
 ## Aktuelle Bedienoberfläche
 
@@ -87,7 +100,7 @@ JC4827W543 (ESP32-S3, 480 × 272 NV3041A QSPI, GT911 Touch), 4 MB Flash, OPI PSR
 
 ## Validierung und Ausblick
 
-Die RC2 wurde am 27. November 2026 als funktionierend bestätigt. V1.0.0 FINAL ist deren Namens- und Releasebereinigung, keine neue DSP-Version. FINAL-Kompilierung und kurzer Hardwarecheck wurden nicht erneut protokolliert. Die Blockfrist von 8 ms ist keine gemessene End-to-End-Latenz. Weitere DSP-Optimierungen und ein PC-Sounddesign-Studio sind mögliche Erweiterungen, keine zugesagten FINAL-Funktionen.
+V1.0.1 RELEASE MODE wurde am 06.12.2026 vom Anwender auf Hardware bestätigt (Gesamtbestätigung; keine Einzelprotokolle oder gemessene Beschleunigung). FINAL enthält dieselben 51 Sketch-Dateien. Die drei Host-Protokolle vom 05.12.2026 sind byteidentisch (je 586 Zeilen). Die Blockfrist von 8 ms ist keine gemessene End-to-End-Latenz. PC-Studio und eigene Factory-Sounds bleiben spätere Projekte.
 
 ## Herkunft und Lizenz
 

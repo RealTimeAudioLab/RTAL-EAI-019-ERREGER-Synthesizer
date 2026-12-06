@@ -1,0 +1,304 @@
+Baseline: FIX3 V1.0.0 FINAL
+48 unchanged files:
+Board.cpp
+Board.h
+PINS_JC4827W543.h
+init_patch.h
+lv_conf.h
+rtal_clock.h
+rtal_cpu2.cpp
+rtal_cpu2.h
+rtal_default_cc.h
+rtal_midi.h
+rtal_mix.h
+rtal_mod_names.h
+rtal_osc_params.h
+rtal_phase_clock.h
+rtal_preset.h
+rtal_splash.h
+rtal_tx_clock.h
+sy_arp_tab.c
+sy_cln_d14.h
+sy_cln_d14_ref.h
+sy_cln_d14s.h
+sy_cln_filt.h
+sy_cln_fm.h
+sy_cln_osc.h
+sy_cln_osc.inc
+sy_cln_osc_ref.inc
+sy_cln_rv.c
+sy_cln_rv.h
+sy_cln_rvlf.h
+sy_cln_sat5.h
+sy_dist_tab.c
+sy_fx.c
+sy_hyb_blepx.h
+sy_hyb_click.h
+sy_hyb_ladsat.h
+sy_hyb_ladst.h
+sy_hyb_lfow.c
+sy_hyb_lfow.h
+sy_hyb_ring.h
+sy_hyb_vol.h
+sy_int.h
+sy_math.h
+sy_part_head.inc
+sy_tables.c
+sy_tables.h
+sy_voice.c
+sy_waves.c
+synth.c
+
+--- /tmp/er101/RTAL-EAI-019-ERREGER-Synthesizer/firmware/RTAL_ERREGER_V1_0_0_FINAL/synth.h	2026-12-04 08:28:34.000000000 +0000
++++ /tmp/er101_out/RTAL_ERREGER_V1_0_1_RELEASE_MODE/firmware/RTAL_ERREGER_V1_0_1/synth.h	2026-12-05 13:15:36.890038394 +0000
+@@ -25,7 +25,16 @@
+ #define SY_MAX_VOICES 6
+ #endif
+ #define RTAL_SPLIT_SPACE 1
++#include "rtal_release_config.h"
++#if RTAL_DSP_PROFILING
++#ifndef SY_PROF
+ #define SY_PROF 1
++#endif
++#else
++#ifdef SY_PROF
++#undef SY_PROF
++#endif
++#endif
+ // RTAL FIX4: shared engine / I2S / scheduler configuration.
+ #ifndef RTAL_SAMPLE_RATE
+ #define RTAL_SAMPLE_RATE 32000u
+@@ -34,7 +43,10 @@
+ #define SY_BLOCK 256
+ #endif
+ #ifndef SY_SPLIT_FIX
+-#define SY_SPLIT_FIX 1                 /* deterministic count-based split; profiling retained */
++#define SY_SPLIT_FIX 1                 /* deterministic count-based split */
++#endif
++#if !RTAL_DSP_PROFILING && !SY_SPLIT_FIX
++#error "Release mode requires static voice splitting (SY_SPLIT_FIX=1)"
+ #endif
+ #define RTAL_BLOCK_US ((SY_BLOCK * 1000000u) / RTAL_SAMPLE_RATE)
+ #define RTAL_GUI_PARAM_BLOCKS ((RTAL_SAMPLE_RATE + 25u * SY_BLOCK - 1u) / (25u * SY_BLOCK))
+--- /tmp/er101/RTAL-EAI-019-ERREGER-Synthesizer/firmware/RTAL_ERREGER_V1_0_0_FINAL/RTAL_ERREGER_V1_0_0_FINAL.ino	2026-12-04 08:28:34.000000000 +0000
++++ /tmp/er101_out/RTAL_ERREGER_V1_0_1_RELEASE_MODE/firmware/RTAL_ERREGER_V1_0_1/RTAL_ERREGER_V1_0_1.ino	2026-12-05 13:15:36.893251723 +0000
+@@ -1,5 +1,5 @@
+ // SPDX-License-Identifier: GPL-3.0-only
+-// V1.0.0 FINAL: optional USB Device TX, DIN TX, clock/CC output and release audit.
++// V1.0.1 RELEASE MODE & DSP EFFICIENCY: optional logging and detailed profiling.
+ #include <Arduino.h>
+ #include <esp_heap_caps.h>
+ #include <driver/i2s_std.h>
+@@ -65,15 +65,22 @@
+ static i2s_chan_handle_t tx_chan = nullptr;
+ static TaskHandle_t audio_task_handle = nullptr;
+ static QueueHandle_t midi_queue = nullptr;
+-static std::atomic<uint32_t> peak_us{0}, blocks{0}, i2s_errors{0}, deadline_misses{0};
++static std::atomic<uint32_t> blocks{0}, i2s_errors{0}, deadline_misses{0};
++#if RTAL_SERIAL_DEBUG
++static std::atomic<uint32_t> peak_us{0};
++#endif
++#if RTAL_DSP_PROFILING
+ extern "C" uint32_t (*sy_prof_clock)(void);
+ extern "C" uint32_t sy_prof[7], sy_split[2];
+ static std::atomic<uint32_t> stage_peak[7]{}, split_snapshot{0}, active_peak{0}, v6_snapshot{0};
++#endif
+ static void update_peak(std::atomic<uint32_t>& dst, uint32_t v) {
+   uint32_t old=dst.load(std::memory_order_relaxed);
+   while(v>old && !dst.compare_exchange_weak(old,v,std::memory_order_relaxed)) {}
+ }
++#if RTAL_DSP_PROFILING
+ static uint32_t profile_clock() { return micros(); }
++#endif
+ struct MidiEvent { uint8_t st, d1, d2; };
+ static std::atomic<uint32_t> dropped{0}, active_voices{0};
+ static std::atomic<uint32_t> meter_l{0},meter_r{0},meter_clip{0};
+@@ -159,8 +166,8 @@
+   const uint32_t age=millis()-recall_since;
+   if(age<750 || (active_voices.load()!=0 && age<3000))return;
+   unsigned value=recall_pending;recall_pending=NO_RECALL;
+-  if(recall_nvs.putUShort("last",(uint16_t)value)==sizeof(uint16_t)){recall_saved=value;Serial.printf("LAST PRESET SAVED bank=%u slot=%u\n",value/128,value%128);}
+-  else Serial.println("WARN: LAST PRESET NVS WRITE FAILED");
++  if(recall_nvs.putUShort("last",(uint16_t)value)==sizeof(uint16_t)){recall_saved=value;RTAL_LOG_PRINTF("LAST PRESET SAVED bank=%u slot=%u\n",value/128,value%128);}
++  else RTAL_LOG_PRINTLN("WARN: LAST PRESET NVS WRITE FAILED");
+ }
+ static QueueHandle_t preset_req=nullptr,preset_reply=nullptr;
+ struct PresetCommand { uint8_t op; RtalPreset data; }; // 1 load, 2 snapshot, 3 rename
+@@ -544,7 +551,7 @@
+ static void bank_cb(lv_event_t *e){unsigned g=(unsigned)(uintptr_t)lv_event_get_user_data(e);if(!preset_busy && g<4){sync_page(bank_page[g]);if(active_page==30)preset_info();}}
+ 
+ static void preset_path(char *b,size_t n){snprintf(b,n,"/RTAL_ERREGER/%c/P%03u.rtd",preset_bank==0?'A':preset_bank==1?'B':'U',preset_slot);}
+-static void preset_msg(const char *msg){snprintf(preset_status,sizeof(preset_status),"%s | %s",current_name,msg);if(active_page==30)lv_label_set_text(footer,preset_status);Serial.printf("PRESET %s\n",preset_status);}
++static void preset_msg(const char *msg){snprintf(preset_status,sizeof(preset_status),"%s | %s",current_name,msg);if(active_page==30)lv_label_set_text(footer,preset_status);RTAL_LOG_PRINTF("PRESET %s\n",preset_status);}
+ static bool read_preset_file(const char *path,RtalPreset &r){File f=SD.open(path,FILE_READ);if(!f)return false;uint8_t b[PRESET_SIZE];size_t n=f.size();bool ok=(n==256||n==267||n==PRESET_SIZE)&&f.read(b,n)==n&&preset_decode(r,b,n);f.close();return ok;}
+ static bool read_slot(RtalPreset &r){if((!audio_ready.load() && !boot_reading) || !Board::sdReady())return false;char path[40];preset_path(path,sizeof(path));if(read_preset_file(path,r))return true;if(preset_bank!=2)return false;char backup[48];snprintf(backup,sizeof(backup),"%s.bak",path);return read_preset_file(backup,r);}
+ 
+@@ -774,7 +781,7 @@
+   preview=lv_line_create(scr);lv_obj_set_pos(preview,335,231);lv_obj_set_style_line_width(preview,2,0);lv_obj_set_style_line_color(preview,lv_color_hex(0x8edcff),0);
+   for(unsigned k=0;k<2;k++){level_label[k]=lv_label_create(scr);lv_obj_set_pos(level_label[k],8,242+k*14);lv_obj_set_style_text_font(level_label[k],&lv_font_montserrat_12,0);lv_obj_set_width(level_label[k],86);lv_label_set_text(level_label[k],k?"R -inf":"L -inf");level_bar[k]=lv_bar_create(scr);lv_obj_set_pos(level_bar[k],94,244+k*14);lv_obj_set_size(level_bar[k],272,9);lv_bar_set_range(level_bar[k],0,60);lv_obj_set_style_bg_color(level_bar[k],lv_color_hex(0x36bf82),LV_PART_INDICATOR);lv_bar_set_value(level_bar[k],0,LV_ANIM_OFF);}
+   clip_label=lv_label_create(scr);lv_obj_set_pos(clip_label,376,246);lv_obj_set_style_text_font(clip_label,&lv_font_montserrat_12,0);lv_label_set_text(clip_label,"CLIP --");
+-  info_label=lv_label_create(scr);lv_obj_set_pos(info_label,12,104);lv_obj_set_width(info_label,456);lv_label_set_long_mode(info_label,LV_LABEL_LONG_WRAP);lv_label_set_text(info_label,"RealTimeAudioLab Erreger V1.0.0 FINAL\n32 kHz | 256 frames | 6 voices | dual core\nDIN RX17 / TX18 | USB Device RX/TX optional\nBased on InfeKt-FM1 by J0KERPACK\nGPL-3.0-only | SD /RTAL_ERREGER/");
++  info_label=lv_label_create(scr);lv_obj_set_pos(info_label,12,104);lv_obj_set_width(info_label,456);lv_label_set_long_mode(info_label,LV_LABEL_LONG_WRAP);lv_label_set_text(info_label,"RealTimeAudioLab Erreger V1.0.1\n32 kHz | 256 frames | 6 voices | dual core\nDIN RX17 / TX18 | USB Device RX/TX optional\nBased on InfeKt-FM1 by J0KERPACK\nGPL-3.0-only | SD /RTAL_ERREGER/");
+   sync_page(0);
+ }
+ static void update_meter(){
+@@ -808,7 +815,7 @@
+   return i2s_channel_init_std_mode(tx_chan, &cfg)==ESP_OK && i2s_channel_enable(tx_chan)==ESP_OK;
+ }
+ 
+-static void load_sd_waves(){unsigned n=0;if(Board::sdReady())for(unsigned id=2;id<=10;id++){char path[40];snprintf(path,sizeof(path),"/RTAL_ERREGER/WAVES/W%02u.bin",id);File f=SD.open(path,FILE_READ);if(!f)continue;uint8_t b[SY_UWAVE_LEN+4];bool ok=f.size()==sizeof(b)&&f.read(b,sizeof(b))==sizeof(b);f.close();if(!ok)continue;uint32_t c=0;for(unsigned j=0;j<4;j++)c|=(uint32_t)b[SY_UWAVE_LEN+j]<<(8*j);if(c!=preset_crc(b,SY_UWAVE_LEN))continue;memcpy(wave_records[id-2],b,SY_UWAVE_LEN);wave_present[id-2]=true;n++;}sy_user_wave=sd_wave;Serial.printf("SD WAVES=%u/9\n",n);}
++static void load_sd_waves(){unsigned n=0;if(Board::sdReady())for(unsigned id=2;id<=10;id++){char path[40];snprintf(path,sizeof(path),"/RTAL_ERREGER/WAVES/W%02u.bin",id);File f=SD.open(path,FILE_READ);if(!f)continue;uint8_t b[SY_UWAVE_LEN+4];bool ok=f.size()==sizeof(b)&&f.read(b,sizeof(b))==sizeof(b);f.close();if(!ok)continue;uint32_t c=0;for(unsigned j=0;j<4;j++)c|=(uint32_t)b[SY_UWAVE_LEN+j]<<(8*j);if(c!=preset_crc(b,SY_UWAVE_LEN))continue;memcpy(wave_records[id-2],b,SY_UWAVE_LEN);wave_present[id-2]=true;n++;}sy_user_wave=sd_wave;RTAL_LOG_PRINTF("SD WAVES=%u/9\n",n);}
+ static void audio_task(void *) {
+   constexpr size_t delayBytes = SY_DELAY_FRAMES*sizeof(int16_t)+4096*sizeof(float);
+   constexpr size_t reverbBytes = 32768/32*HYB_RV_BITS*sizeof(float);
+@@ -818,10 +825,12 @@
+   bool internal = synth != nullptr;
+   if (internal && heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)<32768) { free(synth); synth=nullptr; internal=false; }
+   if (!synth) synth=(sy_synth*)heap_caps_calloc(1,sizeof(sy_synth),MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT);
+-  if (!synth || !space) { free(synth); free(space); Serial.println("ERR: synth/space allocation"); vTaskDelete(nullptr); return; }
++  if (!synth || !space) { free(synth); free(space); RTAL_LOG_PRINTLN("ERR: synth/space allocation"); vTaskDelete(nullptr); return; }
+   synth->dl_buf=(int16_t*)space; synth->rvx_ring=(float*)space;
+-  Serial.printf("DSP STATE=%s bytes=%u FX PSRAM=%u internal free=%u\n",internal?"SRAM":"PSRAM",(unsigned)sizeof(sy_synth),(unsigned)spaceBytes,(unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
++  RTAL_LOG_PRINTF("DSP STATE=%s bytes=%u FX PSRAM=%u internal free=%u\n",internal?"SRAM":"PSRAM",(unsigned)sizeof(sy_synth),(unsigned)spaceBytes,(unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT));
++  #if RTAL_DSP_PROFILING
+   sy_prof_clock=profile_clock;
++  #endif
+   sy_init(synth,(float)RTAL_SAMPLE_RATE);
+   for(unsigned i=0;i<128;i++) shape_percent[i]=i>=64?0:(uint8_t)((1.f-synth->tables[T_SHAPE_A][i])*100.f+.5f);
+   load_sd_waves();
+@@ -830,13 +839,13 @@
+     for(int id=2;id<=63;id++) { sy_waves_build(&bank[id-2],id); vTaskDelay(1); }
+     rtal_factory_wave_cache=bank;
+     sy_user_wave=nullptr; // cached tables include SD overrides; never rebuild them in the audio loop
+-    Serial.printf("FACTORY WAVES=62 CACHE PSRAM=%u\n",(unsigned)(62*sizeof(sy_wtab_t)));
+-  } else Serial.println("WARN: factory wave cache allocation failed; live build may exceed deadline");
++    RTAL_LOG_PRINTF("FACTORY WAVES=62 CACHE PSRAM=%u\n",(unsigned)(62*sizeof(sy_wtab_t)));
++  } else RTAL_LOG_PRINTLN("WARN: factory wave cache allocation failed; live build may exceed deadline");
+   sy_load_patch(synth,boot_recalled?boot_preset.patch:INIT_PATCH);
+   if(boot_recalled){synth->rtal_mix_free=boot_preset.free_mix;synth->rtal_levels[0]=boot_preset.l1;synth->rtal_levels[1]=boot_preset.l2;memcpy(synth->rtal_shimmer,boot_preset.shimmer,8);}
+   synth->max_voices=SY_MAX_VOICES;
+-  if (rtal_cpu2_init()) { sy_set_cpu2(rtal_cpu2_run,rtal_cpu2_wait); Serial.println("CPU2 READY"); }
+-  else Serial.println("WARN: CPU2 unavailable; single-core fallback");
++  if (rtal_cpu2_init()) { sy_set_cpu2(rtal_cpu2_run,rtal_cpu2_wait); RTAL_LOG_PRINTLN("CPU2 READY"); }
++  else RTAL_LOG_PRINTLN("WARN: CPU2 unavailable; single-core fallback");
+   static int32_t samples[SY_BLOCK*2];
+   float master_gain=master_volume.load()*.01f, pre_gain=headroom_gain[headroom.load()];
+   waves_applied.store((uint32_t)synth->patch[19]|((uint32_t)synth->patch[24]<<8),std::memory_order_release);
+@@ -914,13 +923,17 @@
+     if(answer){RtalPreset r;memcpy(r.patch,synth->patch,256);r.free_mix=synth->rtal_mix_free;r.l1=synth->rtal_levels[0];r.l2=synth->rtal_levels[1];memcpy(r.shimmer,synth->rtal_shimmer,8);xQueueOverwrite(preset_reply,&r);}
+     const uint32_t voices=sy_voices_active(synth);
+     active_voices.store(voices,std::memory_order_relaxed);
++    #if RTAL_DSP_PROFILING
+     update_peak(active_peak,voices);
+     for(unsigned i=0;i<7;i++) update_peak(stage_peak[i],sy_prof[i]);
+     split_snapshot.store(voices ? ((sy_split[0]<<16)|sy_split[1]) : 0,std::memory_order_relaxed);
+     v6_snapshot.store(synth->v6,std::memory_order_relaxed);
++    #endif
+     const uint32_t elapsed=micros()-t;
++    #if RTAL_SERIAL_DEBUG
+     uint32_t oldPeak=peak_us.load(std::memory_order_relaxed);
+     while(elapsed>oldPeak && !peak_us.compare_exchange_weak(oldPeak,elapsed,std::memory_order_relaxed)) {}
++    #endif
+     if (elapsed > RTAL_BLOCK_US) ++deadline_misses;
+     blocks++;
+     size_t written=0;
+@@ -1011,23 +1024,24 @@
+   }
+ }
+ void setup() {
+-  Serial.begin(115200);
++  RTAL_LOG_BEGIN(115200);
+ #if RTAL_USB_MIDI
+   usbMidi.begin();USB.begin();
+ #endif
+   delay(500);init_midi_targets();
+-  Serial.println("RealTimeAudioLab Erreger V1.0.0 FINAL");
+-  Serial.printf("RATE=%u BLOCK=%u BUDGET_US=%u DMA=5 SPLIT=STATIC\n",(unsigned)RTAL_SAMPLE_RATE,(unsigned)SY_BLOCK,(unsigned)RTAL_BLOCK_US);
++  RTAL_LOG_PRINTLN("RealTimeAudioLab Erreger V1.0.1");
++  RTAL_LOG_PRINTF("RELEASE CONFIG serial=%u dsp_profiling=%u\n",(unsigned)RTAL_SERIAL_DEBUG,(unsigned)RTAL_DSP_PROFILING);
++  RTAL_LOG_PRINTF("RATE=%u BLOCK=%u BUDGET_US=%u DMA=5 SPLIT=STATIC\n",(unsigned)RTAL_SAMPLE_RATE,(unsigned)SY_BLOCK,(unsigned)RTAL_BLOCK_US);
+   if(RTAL_I2S_BCLK<0 || RTAL_I2S_LRCK<0 || RTAL_I2S_DOUT<0) {
+-    Serial.println("STOP: define verified PCM5102A I2S pins"); return;
++    RTAL_LOG_PRINTLN("STOP: define verified PCM5102A I2S pins"); return;
+   }
+-  if(!psramFound()) { Serial.println("STOP: PSRAM required"); return; }
++  if(!psramFound()) { RTAL_LOG_PRINTLN("STOP: PSRAM required"); return; }
+   midi_queue=xQueueCreate(256,sizeof(MidiEvent));
+   tx_queue=xQueueCreate(256,sizeof(TxEvent));rtal_arp_midi_out=arp_tx_hook;
+   ui_snapshot=xQueueCreate(1,sizeof(RtalPreset));
+-  Serial.printf("USB MIDI=%s TARGETS=%u\n",RTAL_USB_MIDI?"DEVICE":"DISABLED (DIN)",target_count);
++  RTAL_LOG_PRINTF("USB MIDI=%s TARGETS=%u\n",RTAL_USB_MIDI?"DEVICE":"DISABLED (DIN)",target_count);
+   preset_req=xQueueCreate(1,sizeof(PresetCommand));preset_reply=xQueueCreate(1,sizeof(RtalPreset));
+-  if(!ui_snapshot || !midi_queue || !tx_queue || !preset_req || !preset_reply || !start_i2s()) { Serial.println("STOP: queue/I2S init failed"); return; }
++  if(!ui_snapshot || !midi_queue || !tx_queue || !preset_req || !preset_reply || !start_i2s()) { RTAL_LOG_PRINTLN("STOP: queue/I2S init failed"); return; }
+   if(Board::begin()) {
+     splash_shown=Board::showSplashRGB565(erreger_splash,480,272);splash_since=millis();
+     load_midi_settings();
+@@ -1035,24 +1049,28 @@
+     if(recall_available){master_saved=constrain((unsigned)recall_nvs.getUChar("master",100),0u,100u);master_volume.store(master_saved);headroom_saved=constrain((unsigned)recall_nvs.getUChar("headroom",3),0u,4u);headroom.store(headroom_saved);tune_saved=constrain((unsigned)recall_nvs.getUChar("tune",10),0u,20u);master_tune.store(tune_saved);transpose_saved=constrain((unsigned)recall_nvs.getUChar("transpose",24),0u,48u);master_transpose.store(transpose_saved);out_saved=constrain((unsigned)recall_nvs.getUChar("mout",0),0u,2u);midi_out_mode.store(out_saved);poly_saved=constrain((unsigned)recall_nvs.getUChar("poly",6),1u,6u);poly_limit.store(poly_saved);tx_port_saved=recall_nvs.getUChar("txport",0);tx_port.store(RTAL_USB_MIDI?constrain(tx_port_saved,0u,1u):0u);tx_chan_saved=constrain((unsigned)recall_nvs.getUChar("txchan",16),0u,16u);tx_chan_setting.store(tx_chan_saved);tx_clock_saved=constrain((unsigned)recall_nvs.getUChar("txclock",0),0u,1u);tx_clock_enable.store(tx_clock_saved);tx_cc_saved=constrain((unsigned)recall_nvs.getUChar("txcc",0),0u,1u);tx_cc_enable.store(tx_cc_saved);recall_saved=recall_nvs.getUShort("last",NO_RECALL);if(recall_saved<384){
+       preset_bank=recall_saved/128;preset_slot=recall_saved%128;
+       boot_reading=true;boot_recalled=read_slot(boot_preset);boot_reading=false;
+-      if(boot_recalled)Serial.printf("LAST PRESET RESTORED bank=%u slot=%u\n",preset_bank,preset_slot);
+-      else {Serial.println("LAST PRESET MISSING/INVALID - INIT");preset_bank=preset_slot=0;}
+-    }}else Serial.println("WARN: LAST PRESET NVS UNAVAILABLE");
++      if(boot_recalled)RTAL_LOG_PRINTF("LAST PRESET RESTORED bank=%u slot=%u\n",preset_bank,preset_slot);
++      else {RTAL_LOG_PRINTLN("LAST PRESET MISSING/INVALID - INIT");preset_bank=preset_slot=0;}
++    }}else RTAL_LOG_PRINTLN("WARN: LAST PRESET NVS UNAVAILABLE");
+     make_ui();
+-    if(xTaskCreatePinnedToCore(gui_task,"erreger_gui",16384,nullptr,4,nullptr,0)!=pdPASS) Serial.println("WARN: GUI task failed");
+-  } else Serial.println("WARN: display init failed; audio only");
++    if(xTaskCreatePinnedToCore(gui_task,"erreger_gui",16384,nullptr,4,nullptr,0)!=pdPASS) RTAL_LOG_PRINTLN("WARN: GUI task failed");
++  } else RTAL_LOG_PRINTLN("WARN: display init failed; audio only");
+   if(xTaskCreatePinnedToCore(audio_task,"erreger_audio",16384,nullptr,configMAX_PRIORITIES-3,&audio_task_handle,1)!=pdPASS)
+-    Serial.println("STOP: audio task failed");
+-  else if(RTAL_MIDI_RX>=0 && xTaskCreatePinnedToCore(midi_task,"erreger_midi",6144,nullptr,5,nullptr,0)!=pdPASS) Serial.println("WARN: MIDI task failed");
++    RTAL_LOG_PRINTLN("STOP: audio task failed");
++  else if(RTAL_MIDI_RX>=0 && xTaskCreatePinnedToCore(midi_task,"erreger_midi",6144,nullptr,5,nullptr,0)!=pdPASS) RTAL_LOG_PRINTLN("WARN: MIDI task failed");
+ }
+ void loop() {
++#if RTAL_SERIAL_DEBUG
+   static uint32_t last=0;
+-  if(millis()-last>=1000) {last=millis(); Serial.printf("blocks=%lu render_peak_us=%lu cpu2_jobs=%lu cpu2_late=%lu i2s_errors=%lu deadline_misses=%lu midi_dropped=%lu midi_tx_dropped=%u clock_out_missed=%u voices=%lu\n",(unsigned long)blocks,(unsigned long)peak_us.exchange(0),(unsigned long)rtal_cpu2_jobs(),(unsigned long)rtal_cpu2_overruns(),(unsigned long)i2s_errors,(unsigned long)deadline_misses,(unsigned long)dropped.load(),tx_dropped.load(),tx_clock_missed.load(),(unsigned long)active_voices.load());
++  if(millis()-last>=1000) {last=millis(); RTAL_LOG_PRINTF("blocks=%lu render_peak_us=%lu cpu2_jobs=%lu cpu2_late=%lu i2s_errors=%lu deadline_misses=%lu midi_dropped=%lu midi_tx_dropped=%u clock_out_missed=%u voices=%lu\n",(unsigned long)blocks,(unsigned long)peak_us.exchange(0),(unsigned long)rtal_cpu2_jobs(),(unsigned long)rtal_cpu2_overruns(),(unsigned long)i2s_errors,(unsigned long)deadline_misses,(unsigned long)dropped.load(),tx_dropped.load(),tx_clock_missed.load(),(unsigned long)active_voices.load());
++    #if RTAL_DSP_PROFILING
+     unsigned sp=split_snapshot.load();
+-    Serial.printf("DSP peaks_us event=%u ctl=%u voice=%u wait=%u mix=%u fx=%u out=%u voices_peak=%u split_last=%u/%u v6=%u\n",
++    RTAL_LOG_PRINTF("DSP peaks_us event=%u ctl=%u voice=%u wait=%u mix=%u fx=%u out=%u voices_peak=%u split_last=%u/%u v6=%u\n",
+       (unsigned)stage_peak[0].exchange(0),(unsigned)stage_peak[1].exchange(0),(unsigned)stage_peak[2].exchange(0),
+       (unsigned)stage_peak[3].exchange(0),(unsigned)stage_peak[4].exchange(0),(unsigned)stage_peak[5].exchange(0),
+       (unsigned)stage_peak[6].exchange(0),(unsigned)active_peak.exchange(0),sp>>16,sp&65535u,(unsigned)v6_snapshot.load());
++    #endif
+   }
++#endif
+   delay(1);
+ }
+
+NEW: rtal_release_config.h
+// SPDX-License-Identifier: GPL-3.0-only
+// RealTimeAudioLab Erreger V1.0.1: common C/C++ compile-time configuration.
+#ifndef RTAL_RELEASE_CONFIG_H
+#define RTAL_RELEASE_CONFIG_H
+
+// 0 = compiled out, 1 = enabled. Set here (all translation units), not in .ino.
+#ifndef RTAL_SERIAL_DEBUG
+#define RTAL_SERIAL_DEBUG 0
+#endif
+#ifndef RTAL_DSP_PROFILING
+#define RTAL_DSP_PROFILING 0
+#endif
+#if (RTAL_SERIAL_DEBUG != 0 && RTAL_SERIAL_DEBUG != 1) || (RTAL_DSP_PROFILING != 0 && RTAL_DSP_PROFILING != 1)
+#error "RTAL release switches must be 0 or 1"
+#endif
+
+// No evaluation of diagnostic arguments in release builds. Never put functional
+// operations into these macros. Serial1 and USB MIDI are deliberately untouched.
+#if RTAL_SERIAL_DEBUG
+#define RTAL_LOG_BEGIN(...)   do { Serial.begin(__VA_ARGS__); } while (0)
+#define RTAL_LOG_PRINTLN(...) do { Serial.println(__VA_ARGS__); } while (0)
+#define RTAL_LOG_PRINTF(...)  do { Serial.printf(__VA_ARGS__); } while (0)
+#else
+#define RTAL_LOG_BEGIN(...)   do {} while (0)
+#define RTAL_LOG_PRINTLN(...) do {} while (0)
+#define RTAL_LOG_PRINTF(...)  do {} while (0)
+#endif
+#endif
