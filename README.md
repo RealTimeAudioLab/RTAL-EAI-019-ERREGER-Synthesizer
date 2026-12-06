@@ -33,7 +33,7 @@ Edit `rtal_release_config.h` and rebuild to change the mode. `0/0` is the releas
 
 Sound demo from the previous GitHub teaser:
 
-https://github.com/user-attachments/assets/b95629f8-60cc-425b-96e1-e71230a4c7c6
+https://github.com/user-attachments/assets/299c03e1-a6ae-4385-99c5-c493957ba484
 
 ## Synthesis architecture and RTAL extensions
 
